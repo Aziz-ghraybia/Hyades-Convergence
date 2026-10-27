@@ -1,0 +1,26 @@
+# Temporary extraction tool -- NOT part of the SOC pipeline.
+# Its only job is to read the BOTS v3 indexed data so raw events can be
+# exported, after which it can be shut down.
+#
+# Run from the repo root (reads SPLUNK_PASSWORD and BOTS_APP_DIR from .env):
+#   docker compose --env-file .env -f tools/bots/docker-compose.splunk.yml up -d
+
+name: hyades-bots
+
+services:
+  splunk:
+    image: splunk/splunk:latest   # pin to the exact version once it works (docker image inspect)
+    container_name: splunk-bots
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      # Required for Splunk Enterprise 10.x+ images
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_PASSWORD=${SPLUNK_PASSWORD:?set SPLUNK_PASSWORD in .env}
+    ports:
+      - "8000:8000"   # web UI
+      - "8089:8089"   # REST API (used for the raw export)
+    volumes:
+      # BOTS_APP_DIR must be the INNER botsv3_data_set folder (the one that
+      # directly contains default/, lookups/, var/ ...), not the outer one --
+      # Splunk only recognises it as an app if default/ sits right under it.
+      - ${BOTS_APP_DIR:?set BOTS_APP_DIR in .env}:/opt/splunk/etc/apps/botsv3_data_set

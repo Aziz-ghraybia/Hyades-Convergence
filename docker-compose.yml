@@ -1,0 +1,153 @@
+name: hyades-convergence
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.2.4
+    container_name: redpanda
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=512M
+      - --overprovisioned
+      - --node-id=0
+      # Two listeners: PLAINTEXT for other containers on the Docker network
+      # (advertised as the service name 'redpanda'), OUTSIDE for anything
+      # connecting from the host machine (advertised as 'localhost').
+      # Without this split, host clients get told to reconnect to a
+      # hostname ('redpanda') that only resolves inside the Docker network --
+      # which is exactly the "Failed to update metadata" timeout.
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092,OUTSIDE://0.0.0.0:19092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092,OUTSIDE://localhost:19092
+    ports:
+      - "9092:9092"
+      - "19092:19092"
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - soc-net
+
+  opensearch:
+    image: opensearchproject/opensearch:2.15.0
+    container_name: opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true   # dev only — never do this in a real deployment
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200/_cluster/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - soc-net
+
+  # One-shot: pre-creates the Kafka topic before Fluent Bit starts, so its
+  # consumer never hits "Unknown topic or partition" from trying to subscribe
+  # before anything has been produced yet (topics are created lazily on
+  # first produce otherwise).
+  topic-init:
+    image: redpandadata/redpanda:v24.2.4
+    container_name: topic-init
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    entrypoint: ["sh", "-c", "rpk topic create raw-logs --brokers redpanda:9092 || true"]
+    restart: "no"
+    networks:
+      - soc-net
+
+  fluent-bit:
+    build: ./fluent-bit
+    container_name: fluent-bit
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+      topic-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    networks:
+      - soc-net
+
+  # enrichment is deliberately NOT part of this step's compose.
+  # Its code stays in ./enrichment, ready to be reintroduced once
+  # Step 1 (Kafka + Fluent Bit + OpenSearch) is confirmed working.
+
+  # --- Step 2: simulated hosts -------------------------------------------
+  # Each represents one of the hosts in the asset inventory, with a fixed
+  # IP on the virtual subnet below. Idle for now (sleep infinity) -- in
+  # Step 3, each will run a replay script sending its slice of BOTS events
+  # into Kafka, so the traffic genuinely originates from that container's
+  # real address rather than a manually-stamped 'source_ip' field.
+  # Simulated machines on the virtual subnet. Each one replays the events of
+  # its own role into Kafka (see README, 'Replaying BOTS').
+  sim-firewall:
+    build: ./replay
+    container_name: sim-firewall
+    hostname: FROTHLY-FW1
+    environment:
+      SOURCE_IP: 10.0.0.10
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./data:/data:ro
+    networks:
+      soc-net:
+        ipv4_address: 10.0.0.10
+
+  sim-windows:
+    build: ./replay
+    container_name: sim-windows
+    hostname: WIN-ENDPOINTS
+    environment:
+      SOURCE_IP: 10.0.0.11
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./data:/data:ro
+    networks:
+      soc-net:
+        ipv4_address: 10.0.0.11
+
+  sim-linux:
+    build: ./replay
+    container_name: sim-linux
+    hostname: LINUX-SRV
+    environment:
+      SOURCE_IP: 10.0.0.12
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./data:/data:ro
+    networks:
+      soc-net:
+        ipv4_address: 10.0.0.12
+
+  sim-web:
+    build: ./replay
+    container_name: sim-web
+    hostname: WEB-SRV
+    environment:
+      SOURCE_IP: 10.0.0.13
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./data:/data:ro
+    networks:
+      soc-net:
+        ipv4_address: 10.0.0.13
+
+networks:
+  soc-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
+
+volumes:
+  opensearch-data:

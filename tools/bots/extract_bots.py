@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Export raw events for 4 source types from the temporary Splunk BOTS v3
+container and write them as envelope NDJSON for the replayer.
+
+The envelope uses OUR source labels (cisco_asa, windows_security,
+linux_auth, apache_access), so nothing downstream knows about Splunk.
+Raw lines are kept untouched: no parsing happens here.
+
+Usage (Splunk container must be up):
+  python3 tools/bots/extract_bots.py \
+      --start 2018-08-20T09:45:00Z --end 2018-08-20T11:50:00Z \
+      --out data/events.ndjson
+Run from the repo root. The password is read from SPLUNK_PASSWORD in the
+environment, or from the .env file in the current directory (git-ignored).
+Standard library only.
+"""
+import argparse, base64, datetime as dt, json, os, ssl, sys, urllib.parse, urllib.request
+
+# our label  ->  (BOTS sourcetype, role used by the replay containers)
+SOURCES = {
+    "cisco_asa":        ("cisco:asa",           "firewall"),
+    "windows_security": ("WinEventLog:Security", "windows"),
+    "linux_auth":       ("linux_secure",         "linux"),
+    "apache_access":    ("access_combined",      "web"),
+}
+
+def epoch(s):
+    return int(dt.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp())
+
+def load_env(path=".env"):
+    """Minimal .env reader (KEY=VALUE lines); real environment variables win."""
+    if not os.path.exists(path):
+        return
+    for line in open(path):
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+
+def parse_time(v):
+    """Epoch seconds from '1534778280.000' or '2018-08-20 15:18:00.000 GMT' etc."""
+    v = str(v).strip()
+    try:
+        return float(v)
+    except ValueError:
+        pass
+    v = v.replace(" GMT", "").replace(" UTC", "").replace("Z", "+00:00")
+    d = dt.datetime.fromisoformat(v.replace(" ", "T", 1))
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)   # BOTS is exported in GMT
+    return d.timestamp()
+
+def export(base, auth, spl, start, end):
+    body = urllib.parse.urlencode({
+        "search": spl, "output_mode": "json",
+        "earliest_time": start, "latest_time": end,
+    }).encode()
+    req = urllib.request.Request(base + "/services/search/jobs/export", data=body)
+    req.add_header("Authorization", "Basic " + auth)
+    ctx = ssl._create_unverified_context()  # Splunk's self-signed cert, local only
+    with urllib.request.urlopen(req, context=ctx, timeout=600) as resp:
+        for line in resp:
+            line = line.strip()
+            if not line.startswith(b"{"):
+                continue            # skip blank / non-JSON noise lines
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            # the export streams preview rows first, then final rows
+            if row.get("preview") is not False or "result" not in row:
+                continue
+            yield row["result"]
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", default="https://localhost:8089")
+    ap.add_argument("--user", default="admin")
+    ap.add_argument("--start", default="2018-08-20T15:00:00Z")
+    ap.add_argument("--end", default="2018-08-20T16:00:00Z")
+    ap.add_argument("--cap", type=int, default=100000,
+                    help="max events per source (oldest kept; a warning is printed if reached)")
+    ap.add_argument("--max-bytes", type=int, default=8192, help="skip larger events")
+    ap.add_argument("--out", default="data/events.ndjson")
+    a = ap.parse_args()
+
+    load_env()
+    pw = os.environ.get("SPLUNK_PASSWORD")
+    if not pw:
+        sys.exit("Set SPLUNK_PASSWORD in .env (see .env.example) or in the environment.")
+    auth = base64.b64encode(f"{a.user}:{pw}".encode()).decode()
+    start, end = epoch(a.start), epoch(a.end)
+
+    events, skipped = [], 0
+    for label, (bots_st, role) in SOURCES.items():
+        spl = (f'search index=botsv3 sourcetype="{bots_st}" '
+               f'| sort 0 _time | head {a.cap} | eval t=_time | table t host sourcetype _raw')
+        n = 0
+        skipped_src = 0
+        for r in export(a.url, auth, spl, start, end):
+            raw = r.get("_raw", "")
+            if not raw or len(raw.encode()) > a.max_bytes:
+                skipped += 1
+                skipped_src += 1
+                continue
+            t = parse_time(r.get("t") or r.get("_time"))
+            events.append({
+                "t": t, "role": role, "sourcetype": label, "host": r.get("host", ""),
+                "event_time": dt.datetime.fromtimestamp(t, dt.timezone.utc)
+                                .strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z",
+                "raw": raw,
+            })
+            n += 1
+        print(f"{label:17s} {n:6d} events", file=sys.stderr)
+        if n + skipped_src >= a.cap:
+            print(f"  WARNING: {label} reached --cap {a.cap}; the END of the window is cut. "
+                  f"Raise --cap or shorten the window.", file=sys.stderr)
+
+    events.sort(key=lambda e: e["t"])        # one merged timeline across sources
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    with open(a.out, "w") as f:
+        for e in events:
+            f.write(json.dumps(e) + "\n")
+    print(f"wrote {len(events)} events to {a.out} (skipped {skipped} empty/oversized)",
+          file=sys.stderr)
+
+if __name__ == "__main__":
+    main()
