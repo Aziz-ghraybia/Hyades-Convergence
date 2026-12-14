@@ -12,7 +12,19 @@ in order.
 speed 60 = one minute of BOTS time per real second. --dry-run prints
 instead of producing.
 """
-import argparse, json, os, sys, time
+import argparse, collections, hashlib, json, os, sys, time
+
+def add_event_ids(events):
+    """Stamp a stable event_id on each event (same file -> same ids on every replay).
+    Identical lines (BOTS has thousands) are told apart by their occurrence number,
+    so none of them collapse into one document."""
+    out, seen = [], collections.Counter()
+    for e in events:
+        key = f'{e["sourcetype"]}|{e["host"]}|{e["t"]}|{e["raw"]}'
+        seen[key] += 1
+        e.setdefault("event_id", hashlib.sha1(f"{key}|{seen[key]}".encode()).hexdigest()[:24])
+        out.append(e)
+    return out
 
 def main():
     ap = argparse.ArgumentParser()
@@ -28,11 +40,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
-    events = []
     with open(a.file) as f:
-        for line in f:
-            e = json.loads(line)
-            events.append(e)
+        events = add_event_ids(json.loads(line) for line in f)
     if not events:
         sys.exit("no events in file")
     t0 = events[0]["t"]                       # timeline origin = first event of ALL roles
@@ -53,7 +62,7 @@ def main():
         delay = due - time.time()
         if delay > 0:
             time.sleep(delay)
-        msg = {"sourcetype": e["sourcetype"], "host": e["host"],
+        msg = {"event_id": e["event_id"], "sourcetype": e["sourcetype"], "host": e["host"],
                "source_ip": a.source_ip, "event_time": e["event_time"], "raw": e["raw"]}
         if a.dry_run:
             print(json.dumps(msg)[:200])

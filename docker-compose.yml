@@ -59,7 +59,7 @@ services:
     depends_on:
       redpanda:
         condition: service_healthy
-    entrypoint: ["sh", "-c", "rpk topic create raw-logs --brokers redpanda:9092 || true"]
+    entrypoint: ["sh", "-c", "rpk topic create raw-logs parsed-logs packets --brokers redpanda:9092 || true"]
     restart: "no"
     networks:
       - soc-net
@@ -78,16 +78,75 @@ services:
     networks:
       - soc-net
 
-  # enrichment is deliberately NOT part of this step's compose.
-  # Its code stays in ./enrichment, ready to be reintroduced once
-  # Step 1 (Kafka + Fluent Bit + OpenSearch) is confirmed working.
+  # Enrichment: parsed-logs (Kafka) -> ECS + IOC/asset/technique context -> soc-enriched (OpenSearch)
+  enrichment:
+    build: ./enrichment
+    container_name: enrichment
+    depends_on:
+      redpanda:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+      topic-init:
+        condition: service_completed_successfully
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+      OPENSEARCH_URL: http://opensearch:9200
+    volumes:
+      - ./enrichment/data:/app/data:ro
+    restart: unless-stopped
+    networks:
+      - soc-net
 
-  # --- Step 2: simulated hosts -------------------------------------------
-  # Each represents one of the hosts in the asset inventory, with a fixed
-  # IP on the virtual subnet below. Idle for now (sleep infinity) -- in
-  # Step 3, each will run a replay script sending its slice of BOTS events
-  # into Kafka, so the traffic genuinely originates from that container's
-  # real address rather than a manually-stamped 'source_ip' field.
+  # Threat intel, hybrid (see docs/INTEL.md). One-shot jobs, never part of the always-on stack:
+  #   docker compose run --rm intel python sync_feeds.py   Tier 1: public feeds -> enrichment/data/feeds/
+  #   docker compose run --rm intel python lookup.py       Tier 2: online reputation for alert entities
+  # Keys and INTEL_MODE come from .env (missing keys just disable that provider).
+  intel:
+    build: ./intel
+    container_name: intel
+    profiles: ["jobs"]
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+      INTEL_MODE: ${INTEL_MODE:-cache}
+      VT_API_KEY: ${VT_API_KEY:-}
+      ABUSEIPDB_API_KEY: ${ABUSEIPDB_API_KEY:-}
+      GREYNOISE_API_KEY: ${GREYNOISE_API_KEY:-}
+      CROWDSEC_API_KEY: ${CROWDSEC_API_KEY:-}
+      OTX_API_KEY: ${OTX_API_KEY:-}
+      INTEL_PROVIDERS: ${INTEL_PROVIDERS:-}
+      ABUSECH_AUTH_KEY: ${ABUSECH_AUTH_KEY:-}
+      INTERNAL_DOMAINS: ${INTERNAL_DOMAINS:-froth.ly,local,localdomain,internal,lan,corp,home.arpa}
+    volumes:
+      - ./enrichment/data:/data          # read assets.csv, write feeds/
+    restart: "no"
+    networks:
+      - soc-net
+
+  # Correlation Pass 1 + Alert Generator + process-behavior model. One-shot jobs:
+  #   docker compose run --rm detection                         (Sigma rules)
+  #   docker compose run --rm detection python process_model.py (Sysmon process model)
+  #   docker compose run --rm detection python sigmahq_job.py   (curated SigmaHQ rules on Sysmon)
+  detection:
+    build: ./detection
+    container_name: detection
+    profiles: ["jobs"]
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./detection/rules:/app/rules:ro
+      - ./detection/sigmahq:/app/sigmahq:ro
+    restart: "no"
+    networks:
+      - soc-net
+
   # Simulated machines on the virtual subnet. Each one replays the events of
   # its own role into Kafka (see README, 'Replaying BOTS').
   sim-firewall:
@@ -116,6 +175,19 @@ services:
       soc-net:
         ipv4_address: 10.0.0.11
 
+  sim-endpoint:
+    build: ./replay
+    container_name: sim-endpoint
+    hostname: WIN-SYSMON
+    environment:
+      SOURCE_IP: 10.0.0.14
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./data:/data:ro
+    networks:
+      soc-net:
+        ipv4_address: 10.0.0.14
+
   sim-linux:
     build: ./replay
     container_name: sim-linux
@@ -128,6 +200,34 @@ services:
     networks:
       soc-net:
         ipv4_address: 10.0.0.12
+
+  sim-cloud:
+    build: ./replay
+    container_name: sim-cloud
+    hostname: CLOUD-LOGS
+    environment:
+      SOURCE_IP: 10.0.0.15
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./data:/data:ro
+    networks:
+      soc-net:
+        ipv4_address: 10.0.0.15
+
+  # Network sensor: exports packet records (tshark fields) of an IoT network to Kafka 'packets'.
+  # Second scenario (Kitsune's Mirai capture), see docs/RUNBOOK.md section 17.
+  sim-sensor:
+    build: ./replay
+    container_name: sim-sensor
+    hostname: NET-SENSOR
+    environment:
+      SOURCE_IP: 10.0.0.16
+      KAFKA_BROKERS: redpanda:9092
+    volumes:
+      - ./data:/data:ro
+    networks:
+      soc-net:
+        ipv4_address: 10.0.0.16
 
   sim-web:
     build: ./replay

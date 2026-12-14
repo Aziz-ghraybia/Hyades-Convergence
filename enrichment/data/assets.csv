@@ -1,0 +1,23 @@
+# Asset inventory (matched case-insensitively on host name with domain stripped, and on IP).
+# criticality 1 (lab) .. 5 (crown jewels). cves = simulated known exposures for the demo, separated by ';'.
+hostname,ip,role,criticality,owner,cves
+frothly-fw1,,firewall,3,netops,
+gacrux,,database-server,5,dba,CVE-2014-0160
+hoth,,linux-server,4,sysadmin,CVE-2014-6271
+ip-172-31-12-76,,web-server,4,webops,CVE-2017-5638;CVE-2014-6271
+mars,,linux-server,3,sysadmin,
+matar,,linux-server,3,sysadmin,
+bgist-l,,laptop,2,bgist,CVE-2017-0144
+bstoll-l,,laptop,2,bstoll,CVE-2017-0144
+btun-l,,laptop,2,btun,
+fyodor-l,,laptop,2,fyodor,CVE-2017-0144
+mkraeus-l,,laptop,2,mkraeus,
+pcerf-l,,laptop,2,pcerf,
+jwortos-l,,laptop,2,jwortos,
+,10.0.0.10,sim-firewall,1,lab,
+,10.0.0.11,sim-windows,1,lab,
+,10.0.0.12,sim-linux,1,lab,
+,10.0.0.13,sim-web,1,lab,
+,10.0.0.14,sim-endpoint,1,lab,
+,10.0.0.15,sim-cloud,1,lab,
+,10.0.0.16,sim-sensor,1,lab,

@@ -1,0 +1,6761 @@
+{
+ "count": 419,
+ "data": {
+  "CVE-2007-5659": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2008-0655": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2008-2992": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2009-1862": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2009-3953": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2009-3960": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   }
+  ],
+  "CVE-2009-4324": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   }
+  ],
+  "CVE-2010-0188": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2010-1297": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2010-2861": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Automated Collection",
+    "technique": "T1119"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2010-2883": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Obfuscated Files or Information",
+    "technique": "T1027"
+   }
+  ],
+  "CVE-2011-0611": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2011-2462": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2012-0754": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2012-0767": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote Email Collection",
+    "technique": "T1114.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Manipulation",
+    "technique": "T1098"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Browser Session Hijacking",
+    "technique": "T1185"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2012-1535": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2012-2034": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2012-5054": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2013-0625": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2013-0629": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2013-0631": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Gather Victim Host Information",
+    "technique": "T1592"
+   }
+  ],
+  "CVE-2013-0632": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2013-0640": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1566.001"
+   }
+  ],
+  "CVE-2013-0641": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Alternative Protocol",
+    "technique": "T1048"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2013-3346": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2014-0496": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2014-0546": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Virtualization/Sandbox Evasion",
+    "technique": "T1497"
+   }
+  ],
+  "CVE-2014-6271": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   }
+  ],
+  "CVE-2014-7169": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   }
+  ],
+  "CVE-2014-8439": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2015-0310": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2015-0313": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2015-3043": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Application or System Exploitation",
+    "technique": "T1499.004"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2015-3113": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Debugger Evasion",
+    "technique": "T1622"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Virtualization/Sandbox Evasion",
+    "technique": "T1497"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   }
+  ],
+  "CVE-2015-5119": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Dynamic-link Library Injection",
+    "technique": "T1055.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Link",
+    "technique": "T1566.002"
+   }
+  ],
+  "CVE-2015-7645": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2015-8651": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2016-0984": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2016-10033": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   }
+  ],
+  "CVE-2016-1010": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   }
+  ],
+  "CVE-2016-1019": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2016-4117": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2016-4437": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2016-7855": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2017-11292": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1566.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2017-11882": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1566.001"
+   }
+  ],
+  "CVE-2017-12637": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "File and Directory Discovery",
+    "technique": "T1083"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Gather Victim Host Information",
+    "technique": "T1592"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   }
+  ],
+  "CVE-2017-5638": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2017-6742": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "TFTP Boot",
+    "technique": "T1542.005"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Alternative Protocol",
+    "technique": "T1048"
+   }
+  ],
+  "CVE-2017-9805": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2017-9822": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2018-0296": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2018-11776": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2018-13379": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2018-15961": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "External Defacement",
+    "technique": "T1491.002"
+   }
+  ],
+  "CVE-2018-15982": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2018-4878": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Remote Access Software",
+    "technique": "T1219"
+   }
+  ],
+  "CVE-2018-4939": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2018-4990": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2018-6789": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2018-7600": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Destruction",
+    "technique": "T1485"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2019-0211": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2019-0604": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2019-0708": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2019-11510": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File and Directory Discovery",
+    "technique": "T1083"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Credentials In Files",
+    "technique": "T1552.001"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2019-11580": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2019-11634": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Service Discovery",
+    "technique": "T1046"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   }
+  ],
+  "CVE-2019-13608": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Service Discovery",
+    "technique": "T1046"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2019-1653": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Service Discovery",
+    "technique": "T1007"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "System Information Discovery",
+    "technique": "T1082"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2019-17558": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2019-18935": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2019-19781": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File and Directory Discovery",
+    "technique": "T1083"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2019-3396": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Proxy",
+    "technique": "T1090"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2019-3398": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2019-5591": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Adversary-in-the-Middle",
+    "technique": "T1557"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2020-0069": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2020-0688": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Email Collection",
+    "technique": "T1114"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Brute Force",
+    "technique": "T1110"
+   }
+  ],
+  "CVE-2020-0787": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2020-12812": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Modify Authentication Process",
+    "technique": "T1556"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Modify Authentication Process",
+    "technique": "T1556"
+   }
+  ],
+  "CVE-2020-1472": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Domain Account",
+    "technique": "T1087.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Domain Account",
+    "technique": "T1087.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Remote Services",
+    "technique": "T1021"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Brute Force",
+    "technique": "T1110"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2020-15505": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2020-17530": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2020-25506": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Botnet",
+    "technique": "T1584.005"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2020-29557": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Botnet",
+    "technique": "T1584.005"
+   }
+  ],
+  "CVE-2020-29574": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2020-3452": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2020-3580": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Browser Information Discovery",
+    "technique": "T1217"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2020-5735": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Endpoint Denial of Service",
+    "technique": "T1499"
+   }
+  ],
+  "CVE-2020-5902": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Disable or Modify Tools",
+    "technique": "T1562.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File Deletion",
+    "technique": "T1070.004"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Unsecured Credentials",
+    "technique": "T1552"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2020-8193": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Modify Authentication Process",
+    "technique": "T1556"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2020-8195": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Input Capture",
+    "technique": "T1056"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "System Information Discovery",
+    "technique": "T1082"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2020-8196": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Input Capture",
+    "technique": "T1056"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "System Information Discovery",
+    "technique": "T1082"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2020-8515": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2020-8657": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Native API",
+    "technique": "T1106"
+   }
+  ],
+  "CVE-2021-1497": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2021-1498": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2021-20035": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-21017": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2021-21148": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2021-21166": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2021-21206": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2021-21972": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-21973": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Network Service Discovery",
+    "technique": "T1046"
+   }
+  ],
+  "CVE-2021-21975": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2021-22005": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-22017": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Internal Proxy",
+    "technique": "T1090.001"
+   }
+  ],
+  "CVE-2021-22204": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-22205": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   }
+  ],
+  "CVE-2021-22893": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   }
+  ],
+  "CVE-2021-22894": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   }
+  ],
+  "CVE-2021-22899": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Windows Command Shell",
+    "technique": "T1059.003"
+   }
+  ],
+  "CVE-2021-22900": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2021-22986": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Destruction",
+    "technique": "T1485"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Proxy",
+    "technique": "T1090"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2021-26084": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-26085": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2021-26855": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Proxy",
+    "technique": "T1090"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2021-26857": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2021-26858": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2021-27059": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   }
+  ],
+  "CVE-2021-27065": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2021-27101": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2021-27102": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2021-27103": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2021-27104": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2021-27860": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2021-28550": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2021-29256": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2021-30554": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2021-31166": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-31207": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data Manipulation",
+    "technique": "T1565"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Bypass User Account Control",
+    "technique": "T1548.002"
+   }
+  ],
+  "CVE-2021-3129": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-32030": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Network Sniffing",
+    "technique": "T1040"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Account Manipulation",
+    "technique": "T1098"
+   }
+  ],
+  "CVE-2021-33739": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1598.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2021-34473": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Scheduled Task",
+    "technique": "T1053.005"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+    "technique": "T1048.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   }
+  ],
+  "CVE-2021-34523": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2021-35394": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Endpoint Denial of Service",
+    "technique": "T1499"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Service Execution",
+    "technique": "T1569.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2021-35464": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-36380": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   }
+  ],
+  "CVE-2021-36934": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2021-37415": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2021-37975": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2021-39144": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   }
+  ],
+  "CVE-2021-39226": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data Destruction",
+    "technique": "T1485"
+   }
+  ],
+  "CVE-2021-4034": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2021-40449": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Phishing",
+    "technique": "T1566"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Symmetric Cryptography",
+    "technique": "T1573.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Network Configuration Discovery",
+    "technique": "T1016"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Information Discovery",
+    "technique": "T1082"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Windows Command Shell",
+    "technique": "T1059.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Obfuscated Files or Information",
+    "technique": "T1027"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2021-40539": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Domain Account",
+    "technique": "T1087.002"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Symmetric Cryptography",
+    "technique": "T1573.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Archive via Utility",
+    "technique": "T1560.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File Deletion",
+    "technique": "T1070.004"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Windows Management Instrumentation",
+    "technique": "T1047"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "NTDS",
+    "technique": "T1003.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Binary Proxy Execution",
+    "technique": "T1218"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Deobfuscate/Decode Files or Information",
+    "technique": "T1140"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Obfuscated Files or Information",
+    "technique": "T1027"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2021-40655": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2021-41379": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2021-41773": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation of Remote Services",
+    "technique": "T1210"
+   }
+  ],
+  "CVE-2021-42013": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation of Remote Services",
+    "technique": "T1210"
+   }
+  ],
+  "CVE-2021-42237": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2021-42258": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   }
+  ],
+  "CVE-2021-42321": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   }
+  ],
+  "CVE-2021-44077": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Domain Account",
+    "technique": "T1087.002"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Symmetric Cryptography",
+    "technique": "T1573.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Archive via Utility",
+    "technique": "T1560.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File Deletion",
+    "technique": "T1070.004"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Windows Management Instrumentation",
+    "technique": "T1047"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "NTDS",
+    "technique": "T1003.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Binary Proxy Execution",
+    "technique": "T1218"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Deobfuscate/Decode Files or Information",
+    "technique": "T1140"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Obfuscated Files or Information",
+    "technique": "T1027"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2021-44168": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Local Accounts",
+    "technique": "T1078.003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Modify System Image",
+    "technique": "T1601"
+   }
+  ],
+  "CVE-2021-44228": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2021-44515": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Permission Groups Discovery",
+    "technique": "T1069"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Discovery",
+    "technique": "T1087"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2021-44529": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Compromise Software Supply Chain",
+    "technique": "T1195.002"
+   }
+  ],
+  "CVE-2021-45046": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   }
+  ],
+  "CVE-2021-45382": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Application Layer Protocol",
+    "technique": "T1071"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Service Exhaustion Flood",
+    "technique": "T1499.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Indicator Removal",
+    "technique": "T1070"
+   }
+  ],
+  "CVE-2022-0028": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   }
+  ],
+  "CVE-2022-1040": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Sniffing",
+    "technique": "T1040"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Adversary-in-the-Middle",
+    "technique": "T1557"
+   }
+  ],
+  "CVE-2022-1388": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Abuse Elevation Control Mechanism",
+    "technique": "T1548"
+   }
+  ],
+  "CVE-2022-20699": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2022-20700": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   }
+  ],
+  "CVE-2022-20701": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   }
+  ],
+  "CVE-2022-20703": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   }
+  ],
+  "CVE-2022-20708": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-20821": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2022-21919": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-21971": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2022-21999": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Local Account",
+    "technique": "T1136.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exploitation for Defense Evasion",
+    "technique": "T1211"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-22047": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Registry Run Keys / Startup Folder",
+    "technique": "T1547.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-22718": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-22947": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   }
+  ],
+  "CVE-2022-22948": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Credential Access",
+    "technique": "T1212"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   }
+  ],
+  "CVE-2022-22954": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Template Injection",
+    "technique": "T1221"
+   }
+  ],
+  "CVE-2022-22960": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "File and Directory Permissions Modification",
+    "technique": "T1222"
+   }
+  ],
+  "CVE-2022-22963": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2022-22965": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-23131": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Abuse Elevation Control Mechanism",
+    "technique": "T1548"
+   }
+  ],
+  "CVE-2022-23748": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-24086": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Information Repositories",
+    "technique": "T1213"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Obfuscated Files or Information",
+    "technique": "T1027"
+   }
+  ],
+  "CVE-2022-24521": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-24682": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Browser Session Hijacking",
+    "technique": "T1185"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2022-26134": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2022-26138": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Credentials In Files",
+    "technique": "T1552.001"
+   }
+  ],
+  "CVE-2022-26258": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Service Exhaustion Flood",
+    "technique": "T1499.002"
+   }
+  ],
+  "CVE-2022-26500": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Masquerading",
+    "technique": "T1036"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Alternative Protocol",
+    "technique": "T1048"
+   }
+  ],
+  "CVE-2022-26501": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Masquerading",
+    "technique": "T1036"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Alternative Protocol",
+    "technique": "T1048"
+   }
+  ],
+  "CVE-2022-26904": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-28810": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2022-29303": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Server Software Component",
+    "technique": "T1505"
+   }
+  ],
+  "CVE-2022-29464": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   }
+  ],
+  "CVE-2022-30190": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2022-3038": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2022-3075": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2022-34713": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Phishing",
+    "technique": "T1566"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-35405": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-35914": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-36804": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-37969": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-39197": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-40684": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "SSH Authorized Keys",
+    "technique": "T1098.004"
+   }
+  ],
+  "CVE-2022-41033": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1566.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-41073": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-41082": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Web Service",
+    "technique": "T1567"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Domain Trust Discovery",
+    "technique": "T1482"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Discovery",
+    "technique": "T1087"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "PowerShell",
+    "technique": "T1059.001"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "PowerShell",
+    "technique": "T1059.001"
+   }
+  ],
+  "CVE-2022-41125": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2022-41128": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Phishing",
+    "technique": "T1566"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Indicator Removal",
+    "technique": "T1070"
+   }
+  ],
+  "CVE-2022-41328": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Network Connections Discovery",
+    "technique": "T1049"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Stored Data Manipulation",
+    "technique": "T1565.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Boot or Logon Initialization Scripts",
+    "technique": "T1037"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   }
+  ],
+  "CVE-2022-42475": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Debugger Evasion",
+    "technique": "T1622"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   }
+  ],
+  "CVE-2022-42948": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-43769": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-43939": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2022-47966": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Local Account",
+    "technique": "T1136.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2023-0386": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Hollowing",
+    "technique": "T1055.012"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Setuid and Setgid",
+    "technique": "T1548.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Impair Defenses",
+    "technique": "T1562"
+   }
+  ],
+  "CVE-2023-0669": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation of Remote Services",
+    "technique": "T1210"
+   }
+  ],
+  "CVE-2023-1389": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Indicator Removal",
+    "technique": "T1070"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Native API",
+    "technique": "T1106"
+   }
+  ],
+  "CVE-2023-20109": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Endpoint Denial of Service",
+    "technique": "T1499"
+   }
+  ],
+  "CVE-2023-20118": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2023-20198": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   }
+  ],
+  "CVE-2023-20269": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2023-20273": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2023-20867": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2023-20887": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-2136": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2023-21608": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   }
+  ],
+  "CVE-2023-21674": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2023-21715": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2023-22515": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   }
+  ],
+  "CVE-2023-22518": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "System Owner/User Discovery",
+    "technique": "T1033"
+   }
+  ],
+  "CVE-2023-22527": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Template Injection",
+    "technique": "T1221"
+   }
+  ],
+  "CVE-2023-22952": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Cloud Storage",
+    "technique": "T1530"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote Desktop Protocol",
+    "technique": "T1021.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Domain Trust Discovery",
+    "technique": "T1482"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File and Directory Discovery",
+    "technique": "T1083"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Disable or Modify Tools",
+    "technique": "T1562.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File Deletion",
+    "technique": "T1070.004"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2023-23397": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Pass the Hash",
+    "technique": "T1550.002"
+   }
+  ],
+  "CVE-2023-2533": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Link",
+    "technique": "T1566.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Boot or Logon Autostart Execution",
+    "technique": "T1547"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-26359": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-26360": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Service Discovery",
+    "technique": "T1046"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "LSASS Memory",
+    "technique": "T1003.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Match Legitimate Name or Location",
+    "technique": "T1036.005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Group Policy Modification",
+    "technique": "T1484.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2023-26369": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   }
+  ],
+  "CVE-2023-27350": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2023-27524": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   }
+  ],
+  "CVE-2023-27532": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Discovery",
+    "technique": "T1087"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Local Account",
+    "technique": "T1087.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Windows Command Shell",
+    "technique": "T1059.003"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   }
+  ],
+  "CVE-2023-27997": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   }
+  ],
+  "CVE-2023-28229": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2023-28252": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote Services",
+    "technique": "T1021"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2023-2868": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1566.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2023-29298": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2023-29300": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2023-29492": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2023-32315": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Domain Account",
+    "technique": "T1087.002"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2023-33246": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   }
+  ],
+  "CVE-2023-33538": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-34048": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Malware",
+    "technique": "T1588.001"
+   }
+  ],
+  "CVE-2023-34192": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Browser Session Hijacking",
+    "technique": "T1185"
+   }
+  ],
+  "CVE-2023-34362": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Access Removal",
+    "technique": "T1531"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Information Discovery",
+    "technique": "T1082"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2023-35078": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Information Repositories",
+    "technique": "T1213"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   }
+  ],
+  "CVE-2023-35081": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-3519": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Domain Account",
+    "technique": "T1087.002"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   }
+  ],
+  "CVE-2023-36844": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   }
+  ],
+  "CVE-2023-36845": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-36846": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-36847": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-36851": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-36884": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Service Stop",
+    "technique": "T1489"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Inhibit System Recovery",
+    "technique": "T1490"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Phishing",
+    "technique": "T1566"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Clear Windows Event Logs",
+    "technique": "T1070.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Mark-of-the-Web Bypass",
+    "technique": "T1553.005"
+   }
+  ],
+  "CVE-2023-38035": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Non-Standard Port",
+    "technique": "T1571"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote System Discovery",
+    "technique": "T1018"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Service Discovery",
+    "technique": "T1046"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "LLMNR/NBT-NS Poisoning and SMB Relay",
+    "technique": "T1557.001"
+   }
+  ],
+  "CVE-2023-38203": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2023-38205": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2023-38831": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "User Execution",
+    "technique": "T1204"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Modify Registry",
+    "technique": "T1112"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Scheduled Task/Job",
+    "technique": "T1053"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Encrypted for Impact",
+    "technique": "T1486"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   }
+  ],
+  "CVE-2023-38950": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2023-39780": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Obtain Capabilities",
+    "technique": "T1588"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "SSH",
+    "technique": "T1021.004"
+   }
+  ],
+  "CVE-2023-40044": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "File Transfer Protocols",
+    "technique": "T1071.002"
+   }
+  ],
+  "CVE-2023-41179": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   }
+  ],
+  "CVE-2023-42793": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Windows Command Shell",
+    "technique": "T1059.003"
+   }
+  ],
+  "CVE-2023-43770": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Information Discovery",
+    "technique": "T1082"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2023-44221": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Abuse Elevation Control Mechanism",
+    "technique": "T1548"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   }
+  ],
+  "CVE-2023-44487": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Endpoint Denial of Service",
+    "technique": "T1499"
+   }
+  ],
+  "CVE-2023-46604": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Scheduled Task",
+    "technique": "T1053.005"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   }
+  ],
+  "CVE-2023-46805": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2023-47565": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   }
+  ],
+  "CVE-2023-48365": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2023-48788": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2023-49103": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unsecured Credentials",
+    "technique": "T1552"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2023-4966": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Token Impersonation/Theft",
+    "technique": "T1134.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   }
+  ],
+  "CVE-2023-49897": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   }
+  ],
+  "CVE-2023-5217": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2023-5631": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2023-6548": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   }
+  ],
+  "CVE-2023-6549": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Endpoint Denial of Service",
+    "technique": "T1499"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   }
+  ],
+  "CVE-2023-7024": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2023-7101": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2024-0769": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2024-11120": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   }
+  ],
+  "CVE-2024-11182": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Phishing",
+    "technique": "T1566"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exfiltration Over Web Service",
+    "technique": "T1567"
+   }
+  ],
+  "CVE-2024-12686": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-12987": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-13159": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Steal or Forge Kerberos Tickets",
+    "technique": "T1558"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Pass the Hash",
+    "technique": "T1550.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Discovery",
+    "technique": "T1087"
+   }
+  ],
+  "CVE-2024-13160": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Steal or Forge Kerberos Tickets",
+    "technique": "T1558"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Pass the Hash",
+    "technique": "T1550.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Discovery",
+    "technique": "T1087"
+   }
+  ],
+  "CVE-2024-13161": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Steal or Forge Kerberos Tickets",
+    "technique": "T1558"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Pass the Hash",
+    "technique": "T1550.002"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Account Discovery",
+    "technique": "T1087"
+   }
+  ],
+  "CVE-2024-20353": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Power Settings",
+    "technique": "T1653"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Boot or Logon Initialization Scripts",
+    "technique": "T1037"
+   }
+  ],
+  "CVE-2024-20359": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Boot or Logon Initialization Scripts",
+    "technique": "T1037"
+   }
+  ],
+  "CVE-2024-20399": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   }
+  ],
+  "CVE-2024-20439": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Unsecured Credentials",
+    "technique": "T1552"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Native API",
+    "technique": "T1106"
+   }
+  ],
+  "CVE-2024-20953": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-21413": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Link",
+    "technique": "T1566.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-21762": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Shortcut Modification",
+    "technique": "T1547.009"
+   }
+  ],
+  "CVE-2024-21887": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Unsecured Credentials",
+    "technique": "T1552"
+   }
+  ],
+  "CVE-2024-21893": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2024-23692": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "System Information Discovery",
+    "technique": "T1082"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Template Injection",
+    "technique": "T1221"
+   }
+  ],
+  "CVE-2024-24919": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Indirect Command Execution",
+    "technique": "T1202"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "NTDS",
+    "technique": "T1003.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "/etc/passwd and /etc/shadow",
+    "technique": "T1003.008"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2024-26169": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Modify Registry",
+    "technique": "T1112"
+   }
+  ],
+  "CVE-2024-27198": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-27443": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Link",
+    "technique": "T1566.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Email Collection",
+    "technique": "T1114"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   }
+  ],
+  "CVE-2024-29059": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-30051": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2024-34102": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2024-37085": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2024-38080": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   }
+  ],
+  "CVE-2024-38112": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious Link",
+    "technique": "T1204.001"
+   }
+  ],
+  "CVE-2024-38475": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Steal Application Access Token",
+    "technique": "T1528"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2024-40890": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exfiltration Over Other Network Medium",
+    "technique": "T1011"
+   }
+  ],
+  "CVE-2024-40891": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exfiltration Over Other Network Medium",
+    "technique": "T1011"
+   }
+  ],
+  "CVE-2024-41710": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-41713": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2024-42009": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Link",
+    "technique": "T1566.002"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Email Collection",
+    "technique": "T1114"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Input Capture",
+    "technique": "T1056"
+   }
+  ],
+  "CVE-2024-4358": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   }
+  ],
+  "CVE-2024-45195": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Direct Network Flood",
+    "technique": "T1498.001"
+   }
+  ],
+  "CVE-2024-4577": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Modify Registry",
+    "technique": "T1112"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Scheduled Task/Job",
+    "technique": "T1053"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "System Owner/User Discovery",
+    "technique": "T1033"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Lateral Tool Transfer",
+    "technique": "T1570"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "LSASS Memory",
+    "technique": "T1003.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   }
+  ],
+  "CVE-2024-4671": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2024-4761": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-48248": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   }
+  ],
+  "CVE-2024-4879": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2024-4885": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-49035": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Cloud Storage",
+    "technique": "T1530"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Supply Chain Compromise",
+    "technique": "T1195"
+   }
+  ],
+  "CVE-2024-4947": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2024-4978": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Protocols",
+    "technique": "T1071.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Compromise Software Supply Chain",
+    "technique": "T1195.002"
+   }
+  ],
+  "CVE-2024-50302": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Replication Through Removable Media",
+    "technique": "T1091"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Other Network Medium",
+    "technique": "T1011"
+   }
+  ],
+  "CVE-2024-50603": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-5217": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2024-5274": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2024-53104": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Replication Through Removable Media",
+    "technique": "T1091"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-53150": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Replication Through Removable Media",
+    "technique": "T1091"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over Other Network Medium",
+    "technique": "T1011"
+   }
+  ],
+  "CVE-2024-53197": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Replication Through Removable Media",
+    "technique": "T1091"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-53704": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Trusted Relationship",
+    "technique": "T1199"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Credential Access",
+    "technique": "T1212"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Cloud Accounts",
+    "technique": "T1078.004"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "File and Directory Discovery",
+    "technique": "T1083"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote Desktop Protocol",
+    "technique": "T1021.001"
+   }
+  ],
+  "CVE-2024-54085": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Firmware Corruption",
+    "technique": "T1495"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exploitation of Remote Services",
+    "technique": "T1210"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Endpoint Denial of Service",
+    "technique": "T1499"
+   }
+  ],
+  "CVE-2024-55550": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   }
+  ],
+  "CVE-2024-55591": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote Services",
+    "technique": "T1021"
+   }
+  ],
+  "CVE-2024-56145": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-57727": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Credentials In Files",
+    "technique": "T1552.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Private Keys",
+    "technique": "T1552.004"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-57968": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-58136": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2024-6047": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-0108": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Stored Data Manipulation",
+    "technique": "T1565.001"
+   }
+  ],
+  "CVE-2025-0111": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2025-0282": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Active Scanning",
+    "technique": "T1595"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Service Discovery",
+    "technique": "T1046"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote System Discovery",
+    "technique": "T1018"
+   }
+  ],
+  "CVE-2025-0411": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1566.001"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Mark-of-the-Web Bypass",
+    "technique": "T1553.005"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Malware",
+    "technique": "T1588.001"
+   }
+  ],
+  "CVE-2025-0994": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-1316": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Process Injection",
+    "technique": "T1055"
+   }
+  ],
+  "CVE-2025-1976": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-20281": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Native API",
+    "technique": "T1106"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-20337": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Native API",
+    "technique": "T1106"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-21333": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   }
+  ],
+  "CVE-2025-21334": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   }
+  ],
+  "CVE-2025-21335": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   }
+  ],
+  "CVE-2025-21391": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data Destruction",
+    "technique": "T1485"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Inhibit System Recovery",
+    "technique": "T1490"
+   }
+  ],
+  "CVE-2025-21418": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2025-21480": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Firmware Corruption",
+    "technique": "T1495"
+   }
+  ],
+  "CVE-2025-21590": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-22224": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Escape to Host",
+    "technique": "T1611"
+   }
+  ],
+  "CVE-2025-22225": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Escape to Host",
+    "technique": "T1611"
+   }
+  ],
+  "CVE-2025-22226": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Escape to Host",
+    "technique": "T1611"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2025-22457": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-23006": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-24016": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-24054": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Phishing",
+    "technique": "T1566"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   }
+  ],
+  "CVE-2025-24085": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-24201": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2025-24985": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Replication Through Removable Media",
+    "technique": "T1091"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-24991": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Replication Through Removable Media",
+    "technique": "T1091"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   }
+  ],
+  "CVE-2025-24993": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "User Execution",
+    "technique": "T1204"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Manipulation",
+    "technique": "T1565"
+   }
+  ],
+  "CVE-2025-25181": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data Destruction",
+    "technique": "T1485"
+   }
+  ],
+  "CVE-2025-25257": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "technique": "T1059.004"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Destruction",
+    "technique": "T1485"
+   }
+  ],
+  "CVE-2025-27038": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-27363": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Hijack Execution Flow",
+    "technique": "T1574"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Application or System Exploitation",
+    "technique": "T1499.004"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Malicious File",
+    "technique": "T1204.002"
+   }
+  ],
+  "CVE-2025-2783": [
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Virtualization/Sandbox Evasion",
+    "technique": "T1497"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Abuse Elevation Control Mechanism",
+    "technique": "T1548"
+   }
+  ],
+  "CVE-2025-30397": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-30400": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Modify Registry",
+    "technique": "T1112"
+   }
+  ],
+  "CVE-2025-30406": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-31161": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Valid Accounts",
+    "technique": "T1078"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create Account",
+    "technique": "T1136"
+   }
+  ],
+  "CVE-2025-31200": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Impair Defenses",
+    "technique": "T1562"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Native API",
+    "technique": "T1106"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Obfuscation",
+    "technique": "T1001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Adversary-in-the-Middle",
+    "technique": "T1557"
+   }
+  ],
+  "CVE-2025-31201": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Impair Defenses",
+    "technique": "T1562"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Native API",
+    "technique": "T1106"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data Obfuscation",
+    "technique": "T1001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Adversary-in-the-Middle",
+    "technique": "T1557"
+   }
+  ],
+  "CVE-2025-31324": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Process Injection",
+    "technique": "T1055"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Configuration Repository",
+    "technique": "T1602"
+   }
+  ],
+  "CVE-2025-32433": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "SSH",
+    "technique": "T1021.004"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-3248": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-32701": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "LSASS Memory",
+    "technique": "T1003.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   }
+  ],
+  "CVE-2025-32706": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "LSASS Memory",
+    "technique": "T1003.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   }
+  ],
+  "CVE-2025-32709": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   }
+  ],
+  "CVE-2025-32756": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "OS Credential Dumping",
+    "technique": "T1003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Network Service Discovery",
+    "technique": "T1046"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "File Deletion",
+    "technique": "T1070.004"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   }
+  ],
+  "CVE-2025-33053": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Spearphishing Attachment",
+    "technique": "T1566.001"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Keylogging",
+    "technique": "T1056.001"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Exfiltration Over C2 Channel",
+    "technique": "T1041"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   }
+  ],
+  "CVE-2025-34028": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "JavaScript",
+    "technique": "T1059.007"
+   }
+  ],
+  "CVE-2025-35939": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-3928": [
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2025-3935": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-42599": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Vulnerabilities",
+    "technique": "T1588.006"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Endpoint Denial of Service",
+    "technique": "T1499"
+   }
+  ],
+  "CVE-2025-42999": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2025-43200": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Ingress Tool Transfer",
+    "technique": "T1105"
+   }
+  ],
+  "CVE-2025-4427": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Web Shell",
+    "technique": "T1505.003"
+   }
+  ],
+  "CVE-2025-4428": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Create or Modify System Process",
+    "technique": "T1543"
+   }
+  ],
+  "CVE-2025-4632": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Resource Hijacking",
+    "technique": "T1496"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Upload Malware",
+    "technique": "T1608.001"
+   }
+  ],
+  "CVE-2025-47812": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-48927": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Credential Access",
+    "technique": "T1212"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   }
+  ],
+  "CVE-2025-48928": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Credential Access",
+    "technique": "T1212"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Data from Local System",
+    "technique": "T1005"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   }
+  ],
+  "CVE-2025-49704": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Windows Command Shell",
+    "technique": "T1059.003"
+   }
+  ],
+  "CVE-2025-49706": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Server Software Component",
+    "technique": "T1505"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Windows Command Shell",
+    "technique": "T1059.003"
+   }
+  ],
+  "CVE-2025-53770": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-5419": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   }
+  ],
+  "CVE-2025-54309": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Privilege Escalation",
+    "technique": "T1068"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Exfiltration Over Web Service",
+    "technique": "T1567"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Remote Services",
+    "technique": "T1021"
+   }
+  ],
+  "CVE-2025-5777": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Credentials from Password Stores",
+    "technique": "T1555"
+   }
+  ],
+  "CVE-2025-6543": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Network Denial of Service",
+    "technique": "T1498"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-6554": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "technique": "T1059"
+   }
+  ],
+  "CVE-2025-6558": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Drive-by Compromise",
+    "technique": "T1189"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Virtualization/Sandbox Evasion",
+    "technique": "T1497"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploitation for Client Execution",
+    "technique": "T1203"
+   }
+  ]
+ },
+ "fetched_at": "2026-12-13T19:03:37Z",
+ "source": "ctid_kev",
+ "url": "https://raw.githubusercontent.com/center-for-threat-informed-defense/mappings-explorer/main/mappings/kev/attack-16.1/kev-07.28.2025/enterprise/kev-07.28.2025_attack-16.1-enterprise.json"
+}

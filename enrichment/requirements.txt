@@ -1,0 +1,2 @@
+aiokafka==0.11.0
+opensearch-py[async]==2.6.0

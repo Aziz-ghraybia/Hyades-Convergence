@@ -1,0 +1,7 @@
+{
+  "_comment": "CVE -> CWE -> CAPEC -> ATT&CK. CWE and CAPEC links follow the published NVD/CWE/CAPEC catalogs. The ATT&CK technique is analyst-assigned (attack_basis) because CAPEC maps to ATT&CK for only some patterns. These are demo exposures attached to assets in assets.csv, not findings from a scan.",
+  "CVE-2017-5638": {"name": "Apache Struts 2 Jakarta Multipart RCE", "cwe": ["CWE-20"], "capec": ["CAPEC-242"], "attack": ["T1190"], "attack_basis": "analyst-assigned"},
+  "CVE-2014-6271": {"name": "Bash 'Shellshock' command injection", "cwe": ["CWE-78"], "capec": ["CAPEC-88"], "attack": ["T1190", "T1059.004"], "attack_basis": "analyst-assigned"},
+  "CVE-2017-0144": {"name": "SMBv1 'EternalBlue' remote code execution", "cwe": ["CWE-119"], "capec": ["CAPEC-100"], "attack": ["T1210"], "attack_basis": "analyst-assigned"},
+  "CVE-2014-0160": {"name": "OpenSSL 'Heartbleed' memory over-read", "cwe": ["CWE-119"], "capec": ["CAPEC-540"], "attack": ["T1190"], "attack_basis": "analyst-assigned"}
+}

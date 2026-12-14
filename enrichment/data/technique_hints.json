@@ -1,0 +1,14 @@
+{
+  "_comment": "Cheap rule lookup: (dataset, key) -> ATT&CK technique. A HINT on the event, not a verdict. The real tagging happens on incidents later.",
+  "windows_security": {
+    "4625": {"technique": "T1110", "name": "Brute Force"},
+    "4720": {"technique": "T1136.001", "name": "Create Account: Local Account"},
+    "4732": {"technique": "T1098", "name": "Account Manipulation"},
+    "4728": {"technique": "T1098", "name": "Account Manipulation"},
+    "1102": {"technique": "T1070.001", "name": "Indicator Removal: Clear Windows Event Logs"}
+  },
+  "linux_auth": {
+    "ssh_failed_password": {"technique": "T1110", "name": "Brute Force"},
+    "ssh_invalid_user": {"technique": "T1110", "name": "Brute Force"}
+  }
+}

@@ -1,0 +1,42 @@
+title: Firewall deny
+id: 5a1b0c10-0000-4000-8000-000000000009
+name: fw_deny
+status: experimental
+description: Cisco ASA 'Deny' event.
+logsource: {product: cisco, service: asa}
+detection:
+  selection:
+    event.dataset: cisco_asa
+    event.action: deny
+  condition: selection
+level: low
+---
+title: Port scan from one source
+id: 5a1b0c10-0000-4000-8000-000000000013
+name: fw_port_scan
+status: experimental
+description: One source denied on many different destination ports in a short time, consistent with port scanning.
+level: medium
+tags: [attack.discovery, attack.t1046]
+correlation:
+  type: value_count
+  rules: [fw_deny]
+  group-by: [source.ip]
+  timespan: 5m
+  condition:
+    gte: 10
+    field: destination.port
+---
+title: Persistent denied traffic from one source
+id: 5a1b0c10-0000-4000-8000-000000000014
+name: fw_deny_persistent
+status: experimental
+description: A large volume of denied connections from one source, usually a misconfigured service or a policy violation rather than an attack.
+level: low
+correlation:
+  type: event_count
+  rules: [fw_deny]
+  group-by: [source.ip]
+  timespan: 5m
+  condition:
+    gte: 50

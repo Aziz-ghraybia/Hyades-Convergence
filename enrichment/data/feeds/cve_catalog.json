@@ -1,0 +1,208 @@
+{
+ "CVE-2014-0160": {
+  "capec": [
+   {
+    "id": "CAPEC-540",
+    "name": "Overread Buffers"
+   }
+  ],
+  "cvss": {
+   "score": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "version": "3.1"
+  },
+  "cwe": [
+   "CWE-125"
+  ],
+  "description": "The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys, related to d1_both.c and t1_lib.c, aka the Heartbleed bug.",
+  "epss": {
+   "date": "2026-12-13",
+   "percentile": 0.99997,
+   "score": 0.99999
+  },
+  "kev": {
+   "date_added": "2022-05-04",
+   "listed": true,
+   "ransomware": "Unknown"
+  }
+ },
+ "CVE-2014-6271": {
+  "attack": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "tactics": [
+     "initial-access"
+    ],
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "External Remote Services",
+    "tactics": [
+     "initial-access",
+     "persistence"
+    ],
+    "technique": "T1133"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Unix Shell",
+    "tactics": [
+     "execution"
+    ],
+    "technique": "T1059.004"
+   }
+  ],
+  "attack_basis": "ctid-kev-mapping",
+  "capec": [
+   {
+    "id": "CAPEC-108",
+    "name": "Command Line Execution through SQL Injection"
+   },
+   {
+    "id": "CAPEC-15",
+    "name": "Command Delimiters"
+   },
+   {
+    "id": "CAPEC-43",
+    "name": "Exploiting Multiple Input Interpretation Layers"
+   },
+   {
+    "id": "CAPEC-6",
+    "name": "Argument Injection"
+   },
+   {
+    "id": "CAPEC-88",
+    "name": "OS Command Injection"
+   }
+  ],
+  "cvss": {
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "version": "3.1"
+  },
+  "cwe": [
+   "CWE-78"
+  ],
+  "description": "GNU Bash through 4.3 processes trailing strings after function definitions in the values of environment variables, which allows remote attackers to execute arbitrary code via a crafted environment, as demonstrated by vectors involving the ForceCommand feature in OpenSSH sshd, the mod_cgi and mod_cgid modules in the Apache HTTP Server, scripts executed by unspecified DHCP clients, and other situations in which setting the environment occurs across a privilege boundary from Bash execution, aka \"ShellShock.\"  NOTE: the original fix for this issue was incorrect; CVE-2014-7169 has been assigned to cover the vulnerability that is still present after the incorrect fix.",
+  "epss": {
+   "date": "2026-12-13",
+   "percentile": 0.99995,
+   "score": 0.99999
+  },
+  "kev": {
+   "date_added": "2022-01-28",
+   "listed": true,
+   "ransomware": "Unknown"
+  }
+ },
+ "CVE-2017-0144": {
+  "capec_note": "CWE-20 relates to 51 CAPEC patterns, too broad to list",
+  "cvss": {
+   "score": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "version": "3.1"
+  },
+  "cwe": [
+   "CWE-20"
+  ],
+  "description": "The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 SP2 and R2 SP1; Windows 7 SP1; Windows 8.1; Windows Server 2012 Gold and R2; Windows RT 8.1; and Windows 10 Gold, 1511, and 1607; and Windows Server 2016 allows remote attackers to execute arbitrary code via crafted packets, aka \"Windows SMB Remote Code Execution Vulnerability.\" This vulnerability is different from those described in CVE-2017-0143, CVE-2017-0145, CVE-2017-0146, and CVE-2017-0148.",
+  "epss": {
+   "date": "2026-12-13",
+   "percentile": 0.99929,
+   "score": 0.98536
+  },
+  "kev": {
+   "date_added": "2022-02-10",
+   "listed": true,
+   "ransomware": "Known"
+  }
+ },
+ "CVE-2017-5638": {
+  "attack": [
+   {
+    "mapping_type": "exploitation_technique",
+    "name": "Exploit Public-Facing Application",
+    "tactics": [
+     "initial-access"
+    ],
+    "technique": "T1190"
+   },
+   {
+    "mapping_type": "primary_impact",
+    "name": "Command and Scripting Interpreter",
+    "tactics": [
+     "execution"
+    ],
+    "technique": "T1059"
+   },
+   {
+    "mapping_type": "secondary_impact",
+    "name": "Data from Local System",
+    "tactics": [
+     "collection"
+    ],
+    "technique": "T1005"
+   }
+  ],
+  "attack_basis": "ctid-kev-mapping",
+  "cvss": {
+   "score": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "version": "3.1"
+  },
+  "cwe": [
+   "CWE-755"
+  ],
+  "description": "The Jakarta Multipart parser in Apache Struts 2 2.3.x before 2.3.32 and 2.5.x before 2.5.10.1 has incorrect exception handling and error-message generation during file-upload attempts, which allows remote attackers to execute arbitrary commands via a crafted Content-Type, Content-Disposition, or Content-Length HTTP header, as exploited in the wild in March 2017 with a Content-Type header containing a #cmd= string.",
+  "epss": {
+   "date": "2026-12-13",
+   "percentile": 0.99989,
+   "score": 0.99994
+  },
+  "kev": {
+   "date_added": "2021-11-03",
+   "listed": true,
+   "ransomware": "Known"
+  }
+ },
+ "_meta": {
+  "built": "2026-12-13T19:08:01Z",
+  "sources": {
+   "attack": {
+    "fetched_at": "2026-12-13T19:03:32Z",
+    "url": "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+   },
+   "capec": {
+    "fetched_at": "2026-12-13T19:03:35Z",
+    "url": "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json"
+   },
+   "ctid_kev": {
+    "fetched_at": "2026-12-13T19:03:37Z",
+    "url": "https://raw.githubusercontent.com/center-for-threat-informed-defense/mappings-explorer/main/mappings/kev/attack-16.1/kev-07.28.2025/enterprise/kev-07.28.2025_attack-16.1-enterprise.json"
+   },
+   "cve": {
+    "fetched_at": "2026-12-13T19:03:38Z",
+    "url": [
+     "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2014/0xxx/CVE-2014-0160.json",
+     "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2014/6xxx/CVE-2014-6271.json",
+     "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2017/0xxx/CVE-2017-0144.json",
+     "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2017/5xxx/CVE-2017-5638.json"
+    ]
+   },
+   "epss": {
+    "fetched_at": "2026-12-13T19:03:38Z",
+    "url": "https://api.first.org/data/v1/epss?cve=CVE-2014-0160,CVE-2014-6271,CVE-2017-0144,CVE-2017-5638"
+   },
+   "kev": {
+    "fetched_at": "2026-12-13T19:03:36Z",
+    "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+   }
+  }
+ }
+}

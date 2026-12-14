@@ -1,0 +1,27 @@
+title: Windows failed logon
+id: 5a1b0c10-0000-4000-8000-000000000003
+name: win_failed_logon
+status: experimental
+description: Event 4625, an account failed to log on.
+logsource: {product: windows, service: security}
+detection:
+  selection:
+    event.dataset: windows_security
+    event.code: 4625
+  condition: selection
+level: low
+---
+title: Windows logon brute force from one source
+id: 5a1b0c10-0000-4000-8000-000000000004
+name: win_logon_bruteforce
+status: experimental
+description: Many failed Windows logons from the same source IP.
+level: high
+tags: [attack.credential-access, attack.t1110]
+correlation:
+  type: event_count
+  rules: [win_failed_logon]
+  group-by: [source.ip]
+  timespan: 10m
+  condition:
+    gte: 5

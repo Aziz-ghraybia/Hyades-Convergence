@@ -180,10 +180,10 @@ Structured as **4 parts, ~2 weeks each**, chosen to line up with the natural lay
 **Checkpoint:** raw logs land in OpenSearch, correctly normalized and enriched. Nothing smart yet, but the backbone is real and demoable.
 
 #### Part 1 as built (Kafka ↔ Fluent Bit ↔ OpenSearch, virtual subnet, log replay)
-- **Stack:** Docker Compose on a bridge network `soc-net` (10.0.0.0/24) with Redpanda, OpenSearch, Fluent Bit and four simulated machines with fixed IPs. Enrichment is deliberately out of this step and comes back as its own change.
+- **Stack:** Docker Compose on a bridge network `soc-net` (10.0.0.0/24) with Redpanda, OpenSearch, Fluent Bit, the enrichment worker and four simulated machines with fixed IPs.
 - **Four sources, our own labels:** `cisco_asa` (firewall), `windows_security`, `linux_auth`, `apache_access`. Each simulated machine replays only its own source with its own IP. The pipeline never sees a Splunk sourcetype.
-- **Raw in, parsed out:** the extractor writes raw lines untouched into an envelope (`sourcetype`, `host`, `source_ip`, `event_time`, `raw`). Fluent Bit routes by label, applies the matching regex parser, and keeps the original line in `raw`. A line that fails its parser is still indexed.
-- **Real attack window:** the replayed window is 2018-08-20 09:45–11:50 UTC (BOTS v3 attack chain: C2 contact, `svcvnc` admin account created, network scan, tool download), so Part 2 correlation has real events to detect. Times are UTC.
+- **Raw in, parsed out:** the extractor writes raw lines untouched into an envelope (`sourcetype`, `host`, `source_ip`, `event_time`, `raw`); the replay adds a stable `event_id`, used as the document id downstream so re-runs never duplicate. Fluent Bit routes by label, applies the matching regex parser, and keeps the original line in `raw`. A line that fails its parser is still indexed.
+- **Real attack window:** the replayed window is 2018-08-20 09:45–11:50 UTC (BOTS v3 attack chain: C2 contact, `svcvnc` admin account created, network scan, tool download), so Part 2 correlation has real events to detect. Times are UTC. Verified against the raw BOTS data: PowerShell on FYODOR-L runs `net user /add svcvnc` at 10:08:17 UTC, followed by Security events 4720 and 4732 (Users, then Administrators). The extractor checks for these markers because a copy extracted 4 hours late (a timezone slip) silently missed the whole chain.
 - **Known limits (say so openly):**
   - The Windows parser reads the Splunk forwarder's multi-line text rendering of Security events. A native Winlogbeat/XML/JSON feed would need a different parser behind the same routing.
   - Syslog parsers accept an optional `<PRI>` prefix, classic or ISO timestamps; lines that still do not match are indexed unparsed rather than lost.
@@ -191,6 +191,35 @@ Structured as **4 parts, ~2 weeks each**, chosen to line up with the natural lay
   - The Linux and web sources are small in this window; the hoth Linux attack logs sit in a separate `syslog` sourcetype that is not yet a source.
   - `@timestamp` is ingestion time; the original event time is in `event_time`.
 - **Verification used:** after each replay, count documents per source and count documents that are missing a field their parser should extract (should be 0). This caught the Windows `VSSAudit` event shape.
+
+#### Enrichment as built
+- **Flow:** Fluent Bit keeps writing parsed records to `soc-events` and also sends them to the Kafka topic `parsed-logs`. An async worker (`aiokafka`) maps them to ECS fields, adds context and writes `soc-enriched`. Offsets are committed only after OpenSearch accepted the batch (at-least-once); `backfill.py` re-enriches `soc-events` after a change to the reference data, with the same document ids.
+- **Context attached:** IOC matches (`threat.matches`), asset criticality (`asset.*`, `asset.max_criticality`), CVE → CWE → CAPEC → ATT&CK for CVEs on the involved assets (`vulnerability`), and a cheap technique hint from the Windows event code / SSH action (`threat.technique_hint`), which is a hint, not a verdict.
+- **Hybrid threat intel (details: `docs/INTEL.md`):** Tier 1, `intel/sync_feeds.py`, downloads public bulk data on demand into `enrichment/data/feeds/`: MITRE ATT&CK and CAPEC, CVE Program records (CWE, CVSS), CISA KEV, FIRST EPSS, the Center for Threat-Informed Defense KEV → ATT&CK mappings, and abuse.ch / Spamhaus blocklists. The worker stays offline and reads those files. Tier 2, `intel/lookup.py`, looks up only the public IPs and domains of alerts in Shodan InternetDB, AbuseIPDB, CrowdSec, AlienVault OTX and VirusTotal (GreyNoise keyless, best effort), with a cache, quotas counted from an audit log, an off/cache/live switch, and fail-open behaviour. A malicious reputation adds 1 to an incident's priority but never escalates on its own. CVE → ATT&CK uses the expert CTID mapping and not CWE → CAPEC → ATT&CK, which, tested on our CVEs, gave no technique for three of four and unrelated ones for broad CWEs.
+- **Honest limits:** the CVEs on assets are simulated demo exposures. Where the CTID mapping has no entry (Heartbleed, EternalBlue) the ATT&CK technique stays analyst-assigned and is labelled so. Online reputation is current reputation, not evidence about 2018 traffic. The IOC list ships empty: indicators must come from outside the events the rules already see, otherwise the IOC rule re-detects the same events. For firewall events the firewall is recorded as the observer and does not set `max_criticality`; internal IPs in `assets.csv` are still to be filled in so firewall traffic picks up real asset criticality.
+
+#### Fifth source: Sysmon (as built)
+- BOTS v3 Sysmon (`XmlWinEventLog:Microsoft-Windows-Sysmon/Operational`) is replayed as `sysmon` by `sim-endpoint` (10.0.0.14). Fluent Bit lifts the envelope (EventID, time, computer); enrichment reads every `<Data>` field into ECS (`process.*`, `process.parent.*`, `user.*`, network, file, registry, DNS).
+- It is where the attack is visible end to end: Edge -> Empire PowerShell stager (C2 45.77.53.176) -> fodhelper UAC bypass -> `svcvnc` -> scheduled task as SYSTEM -> `hdoor.exe` scan -> firewall disabled -> Struts exploit against the inventory web server.
+- Encoded PowerShell is decoded in enrichment; IPs, URLs and domains inside it are matched against IOCs and handed to the reputation lookup.
+- The extractor limit per event was raised from 8 KB to 64 KB: every Sysmon event over 8 KB in the attack window is an attack event (the stagers).
+
+#### Part 2b progress (AI models / signals): see `docs/MODELS.md`
+- The benchmarking handoff was checked: the synthetic auth/UEBA/process results measure the data generator (attacks never overlap normal activity, attackers use separate address ranges), Kitsune separates attack from benign barely better than chance, and DeepLog's recall was under-counted by window-level labels.
+- Process behavior was rebuilt on standard published indicators and evaluated on real BOTS Sysmon with process-tree labels: 0.95 precision / 0.88 recall in the attack window (indicators chosen knowing the attack), 0.11% false-positive rate on held-out hours; the benchmark's own rules scored 0.30 / 0.17 on the same data.
+
+- SigmaHQ from the team's rules pack runs as a third signal on Sysmon: 1,296 curated process-creation rules, evaluated in Python on the original Sysmon field names, chosen without attack labels (level and a benign baseline hour). Alone: 0.34 recall, 0.47% false-positive rate; with the process model: 0.95 recall. It names the attack ("Empire PowerShell UAC Bypass") and corroborates the model on FYODOR-L. Details: `docs/MODELS.md`.
+
+#### Part 2a as built (Correlation Pass 1 + Alert Generator)
+- **Rules:** standard Sigma YAML in `detection/rules/` (SSH brute force, Windows failed-logon brute force, account created, member added to a group, firewall port scan / persistent denies, web error burst, IOC activity). pySigma converts each detection rule to an OpenSearch Lucene query; `event_count` and `value_count` correlations (threshold inside a time span, grouped by a field) are evaluated in Python because the Lucene backend has no correlation support.
+- **Alerts:** one document per rule hit in the `alerts` index with rule, ATT&CK technique/tactic, time window, entity (host/user/source IP), max asset criticality, IOCs, evidence event ids and up to 3 raw samples, and an empty `scores` object for the AI models. Ids are deterministic, so re-runs overwrite.
+- **Deviation from the plan:** it runs as a one-shot batch job over the index, not as a streaming consumer. Fine for replayed data; a streaming version is future work.
+
+#### Part 3 as built, without model scores (Pass 2 + Incident Aggregator)
+- Alerts are grouped by entity (source IP, else host) when they fall within 30 minutes of each other. A group becomes an incident if 2+ **independent** rules fired (each brings events the others do not already cover) or any alert is high/critical.
+- Priority is a readable formula: highest rule level (1–3) + 1 if corroborated + 1 if an involved asset has criticality ≥ 4 + 2 if a successful login from the same source followed within an hour. 6+ critical, 5 high, 3–4 medium.
+- Kill-chain breadth: +1 when the incident's alerts span 3 ATT&CK tactics, +2 for 4 or more. With the process model, the FYODOR-L compromise (execution, privilege escalation, persistence, defense evasion; corroborated by Sysmon and Windows Security) is critical instead of medium on a criticality-2 laptop.
+- Cross-model rules ("2+ models fired on the same host") plug into the same stage once Part 2b produces scores.
 
 ### Part 2 (Weeks 3–4) — Correlation Rules (raw), Alert Generator, AI Models
 - Correlation Rules (raw): Sigma rules (+ pySigma) evaluated against OpenSearch (ElastAlert2, or a scheduled Python script).

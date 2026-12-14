@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Export raw events for 4 source types from the temporary Splunk BOTS v3
+"""Export raw events for 5 source types from the temporary Splunk BOTS v3
 container and write them as envelope NDJSON for the replayer.
 
 The envelope uses OUR source labels (cisco_asa, windows_security,
-linux_auth, apache_access), so nothing downstream knows about Splunk.
+linux_auth, apache_access, sysmon), so nothing downstream knows about Splunk.
 Raw lines are kept untouched: no parsing happens here.
 
 Usage (Splunk container must be up):
   python3 tools/bots/extract_bots.py \
       --start 2018-08-20T09:45:00Z --end 2018-08-20T11:50:00Z \
       --out data/events.ndjson
+Times are UTC. The defaults are the attack window; see check_markers() below.
 Run from the repo root. The password is read from SPLUNK_PASSWORD in the
 environment, or from the .env file in the current directory (git-ignored).
 Standard library only.
@@ -22,6 +23,11 @@ SOURCES = {
     "windows_security": ("WinEventLog:Security", "windows"),
     "linux_auth":       ("linux_secure",         "linux"),
     "apache_access":    ("access_combined",      "web"),
+    "sysmon":           ("XmlWinEventLog:Microsoft-Windows-Sysmon/Operational", "endpoint"),
+    # cloud identity sources (JSON lines), replayed by sim-cloud
+    "azure_signin":     ("ms:aad:signin",        "cloud"),
+    "o365":             ("ms:o365:management",   "cloud"),
+    "aws_cloudtrail":   ("aws:cloudtrail",       "cloud"),
 }
 
 def epoch(s):
@@ -73,15 +79,44 @@ def export(base, auth, spl, start, end):
                 continue
             yield row["result"]
 
+# Ground-truth events of the BOTS v3 attack chain that the detection rules must see.
+# svcvnc was created on FYODOR-L at 2018-08-20 10:08:17 UTC and added to Administrators.
+MARKERS = [
+    ("windows_security", "EventCode=4720", "4720 account created (svcvnc)"),
+    ("windows_security", "EventCode=4732", "4732 member added to local group (svcvnc -> Administrators)"),
+    ("sysmon", "user /add svcvnc", "Sysmon process: net.exe user /add svcvnc"),
+    ("azure_signin", "104.207.83.63", "Azure AD sign-in from the attacker's Hong Kong IP"),
+    ("aws_cloudtrail", "AKIAJOGCDXJ5NW5PXUPA", "CloudTrail: leaked web_admin access key used"),
+]
+
+def check_markers(events):
+    """Warn loudly if the extracted window misses the known attack events."""
+    ok = True
+    present = {e["sourcetype"] for e in events}
+    for label, needle, what in MARKERS:
+        if label not in present:
+            continue                      # that source was not extracted this time
+        n = sum(1 for e in events if e["sourcetype"] == label and needle in e["raw"])
+        print(f"  marker {what}: {n}", file=sys.stderr)
+        ok &= n > 0
+    if not ok:
+        print("  WARNING: attack markers missing -- wrong window or timezone? "
+              "Use UTC times with a trailing Z (attack: 2018-08-20 ~10:08 UTC).", file=sys.stderr)
+    return ok
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="https://localhost:8089")
     ap.add_argument("--user", default="admin")
-    ap.add_argument("--start", default="2018-08-20T15:00:00Z")
-    ap.add_argument("--end", default="2018-08-20T16:00:00Z")
+    # The BOTS v3 attack window, in UTC (the 'Z' matters). Splunk's web UI shows times in
+    # the browser's / user's timezone, so read times there are NOT UTC: convert first.
+    ap.add_argument("--start", default="2018-08-20T09:45:00Z")
+    ap.add_argument("--end", default="2018-08-20T11:50:00Z")
     ap.add_argument("--cap", type=int, default=100000,
                     help="max events per source (oldest kept; a warning is printed if reached)")
-    ap.add_argument("--max-bytes", type=int, default=8192, help="skip larger events")
+    # 64 KB: Sysmon process events that carry an encoded PowerShell stager are 10-18 KB, and in
+    # BOTS v3 every Sysmon event over 8 KB in the attack window is an attack event.
+    ap.add_argument("--max-bytes", type=int, default=65536, help="skip larger events")
     ap.add_argument("--out", default="data/events.ndjson")
     a = ap.parse_args()
 
@@ -118,6 +153,7 @@ def main():
                   f"Raise --cap or shorten the window.", file=sys.stderr)
 
     events.sort(key=lambda e: e["t"])        # one merged timeline across sources
+    check_markers(events)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w") as f:
         for e in events:

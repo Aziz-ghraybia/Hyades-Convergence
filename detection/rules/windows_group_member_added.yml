@@ -1,0 +1,13 @@
+title: Member added to a security group
+id: 5a1b0c10-0000-4000-8000-000000000006
+name: win_group_member_added
+status: experimental
+description: Events 4728, 4732 or 4756, a member was added to a security-enabled group.
+logsource: {product: windows, service: security}
+detection:
+  selection:
+    event.dataset: windows_security
+    event.code: [4728, 4732, 4756]
+  condition: selection
+level: high
+tags: [attack.persistence, attack.t1098]

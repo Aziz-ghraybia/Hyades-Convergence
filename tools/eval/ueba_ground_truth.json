@@ -1,0 +1,21 @@
+{
+  "_about": "Attacker sources in BOTS v3 identity data, from the published scenario write-ups (not from the detector). Probable = same device fingerprint as a confirmed attacker sign-in, not confirmed by a write-up.",
+  "attack": {
+    "104.207.83.63":   "Hong Kong: bgist's stolen Microsoft 365 password (sign-in 09:51, malicious .lnk shared from his OneDrive), then fyodor's account (all-mailbox search)",
+    "199.66.91.253":   "BOTS v3 Q301: external IP logging in with an expired account (klagerfield); New-TransportRule BCC to hyunki1984@naver.com under fyodor",
+    "35.153.154.221":  "leaked web_admin AWS key AKIAJOGCDXJ5NW5PXUPA (CreateUser, CreateAccessKey attempts)",
+    "139.198.18.205":  "leaked web_admin key: 576 RunInstances attempts across regions",
+    "209.107.196.112": "leaked web_admin key: ListAccessKeys",
+    "82.102.18.111":   "leaked web_admin key: DescribeAccountAttributes (ElasticWolf)"
+  },
+  "probable": {
+    "185.217.117.107": "fyodor sign-ins with MacOs Safari 11.1.2, the attacker's device at 199.66.91.253",
+    "185.192.69.97":   "same device as above"
+  },
+  "sources": [
+    "https://github.com/BharathwajM/splunk-bots-v3-investigation",
+    "https://medium.com/@cyberforensicator57/cyberdefenders-org-boss-of-the-soc-v3-walkthrough-30d8a5acd4af",
+    "https://github.com/sanjana-ka/aws-cloudtrail-threat-hunting",
+    "https://wind-flow.github.io/splunk/splunk-BOTS-v3-part4/"
+  ]
+}

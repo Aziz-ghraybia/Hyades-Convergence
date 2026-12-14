@@ -1,0 +1,27 @@
+title: Web request with error status
+id: 5a1b0c10-0000-4000-8000-000000000011
+name: web_error
+status: experimental
+description: Apache request answered with HTTP 400 or higher.
+logsource: {category: webserver}
+detection:
+  selection:
+    event.dataset: apache_access
+    http.response.status_code|gte: 400
+  condition: selection
+level: low
+---
+title: Web error burst from one client
+id: 5a1b0c10-0000-4000-8000-000000000012
+name: web_error_burst
+status: experimental
+description: Many HTTP errors from one client in a short time, consistent with scanning or probing.
+level: low
+tags: [attack.reconnaissance, attack.t1595]
+correlation:
+  type: event_count
+  rules: [web_error]
+  group-by: [source.ip]
+  timespan: 5m
+  condition:
+    gte: 20

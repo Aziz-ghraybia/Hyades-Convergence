@@ -1,0 +1,13 @@
+title: Windows local account created
+id: 5a1b0c10-0000-4000-8000-000000000005
+name: win_account_created
+status: experimental
+description: Event 4720, a user account was created.
+logsource: {product: windows, service: security}
+detection:
+  selection:
+    event.dataset: windows_security
+    event.code: 4720
+  condition: selection
+level: high
+tags: [attack.persistence, attack.t1136.001]

@@ -1,0 +1,27 @@
+title: SSH failed login
+id: 5a1b0c10-0000-4000-8000-000000000001
+name: ssh_failed_login
+status: experimental
+description: A failed SSH authentication (wrong password or unknown user).
+logsource: {product: linux, service: auth}
+detection:
+  selection:
+    event.dataset: linux_auth
+    event.action: [ssh_failed_password, ssh_invalid_user]
+  condition: selection
+level: low
+---
+title: SSH brute force from one source
+id: 5a1b0c10-0000-4000-8000-000000000002
+name: ssh_bruteforce
+status: experimental
+description: Several failed SSH logins from the same source IP in a short time.
+level: high
+tags: [attack.credential-access, attack.t1110]
+correlation:
+  type: event_count
+  rules: [ssh_failed_login]
+  group-by: [source.ip]
+  timespan: 10m
+  condition:
+    gte: 3

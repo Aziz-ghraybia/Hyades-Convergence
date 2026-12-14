@@ -1,0 +1,25 @@
+title: Event involving a known-bad indicator
+id: 5a1b0c10-0000-4000-8000-000000000007
+name: ioc_event
+status: experimental
+description: Any event whose IP matched the IOC blocklist during enrichment.
+logsource: {category: any}
+detection:
+  selection:
+    threat.ioc_match: true
+  condition: selection
+level: low
+---
+title: Activity from a known-bad indicator
+id: 5a1b0c10-0000-4000-8000-000000000008
+name: ioc_activity
+status: experimental
+description: One or more events involving the same IOC-listed source within an hour.
+level: medium
+correlation:
+  type: event_count
+  rules: [ioc_event]
+  group-by: [source.ip]
+  timespan: 1h
+  condition:
+    gte: 1

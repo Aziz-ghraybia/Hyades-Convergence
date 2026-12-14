@@ -1,0 +1,7 @@
+# Static IOC blocklist. type: ip | domain. severity: low|medium|high.
+# Only add indicators that come from OUTSIDE the events the detection rules already see
+# (a threat-intel feed, a vendor report, the BOTS scenario write-up). An IP copied from
+# this dataset's own SSH failures would make the IOC rule re-detect the same events and
+# fake "corroboration" in the incident stage.
+# Note: a 2026 feed will rarely match 2018 BOTS traffic; that is expected, not a bug.
+indicator,type,source,severity,description

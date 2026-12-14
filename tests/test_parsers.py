@@ -8,10 +8,12 @@ import json, os, re, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # our label for each BOTS sourcetype (same mapping as tools/bots/extract_bots.py)
 LABEL = {"cisco:asa": "cisco_asa", "WinEventLog:Security": "windows_security",
-         "linux_secure": "linux_auth", "access_combined": "apache_access"}
+         "linux_secure": "linux_auth", "access_combined": "apache_access",
+         "XmlWinEventLog:Microsoft-Windows-Sysmon/Operational": "sysmon"}
 
 def load_parsers():
-    txt = open(os.path.join(ROOT, "fluent-bit", "parsers.conf")).read()
+    with open(os.path.join(ROOT, "fluent-bit", "parsers.conf")) as f:
+        txt = f.read()
     out = {}
     for blk in re.findall(r"\[PARSER\](.*?)(?=\[PARSER\]|\Z)", txt, re.S):
         name = re.search(r"Name\s+(\S+)", blk).group(1)
@@ -24,7 +26,9 @@ class ParserTests(unittest.TestCase):
         parsers = load_parsers()
         path = os.path.join(ROOT, "tests", "fixtures", "bots_samples.ndjson")
         checked = 0
-        for line in open(path):
+        with open(path) as f:
+            lines = f.readlines()
+        for line in lines:
             row = json.loads(line)
             label = LABEL.get(row["sourcetype"])
             if not label:

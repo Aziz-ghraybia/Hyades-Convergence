@@ -1,0 +1,980 @@
+{
+ "count": 162,
+ "data": [
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "github.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "raw.githubusercontent.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "gitlab.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "www.lightcord.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "rectanglevanmanor84.github.io",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "hornparakeet.github.io",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "infernalwaspforceps.github.io",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "slatebetweenguide.github.io",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "www.krungsriv1.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "pub-d619ce1f64de492eb1dbbcef3356b789.r2.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "drisneycdn.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "runewild.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "xfer.micasoft.co",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "tribot.co.uk",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "apk.penpalapp.me",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "ukrainian-queens.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "mparivahannxtgen.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "activation-gate.sbs",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "avalonmc.fun",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "rbxmulti.pw",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "hana.by",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "res.stackra.io",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "taxauditie.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "a.asdwq8.top",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "straydogsinmyass.duckdns.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "www.lightcord.one",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "press98.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "stitch15.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "pub-9156483da38d45109355f96a7ae12cc1.r2.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "wielixclient.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "skyblock-addons.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "nova-client.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "sblock.top",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "breezeclient.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "huzz-client.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "dw7ibk87023bonus.top",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "bright.moonlightcodex.us",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "kurocat.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "license-gateway.sbs",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "remote.apcsolutions.tech",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "sc.syiml.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "echovoicechat.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "securefileproof.date",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "host.heck.id.vn",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "maccy.at",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "romulti.me",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "syscore.sbs",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "reshade.lol",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "2glossy.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "sooyun-hongkong.com.cn",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "rbxtool.me",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "omnirbx.cc",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "e2b4u-app.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "shwe5.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "120fps.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "lol.businesstour.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "falsetry.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "jp.lsp121.eu.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "blinuxshell.ir",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "minecraft-dokinetix.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "mod-tool-ahk.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "c.tvbox2.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "curiumreborn.phantomstealer.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "tools.bombay.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "mirror.phantomstealer.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "lumen-ivory.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "vpn-online-free-click.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "antimalwarediagnostics.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "nimbus-loft.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "c2.hostcon.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "aisizhushouaisl.oss-cn-hongkong.aliyuncs.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "odinclient.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "skyblockprofileviewer.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "cdn.coredelivr.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "odinclient.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "oringo-client.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "skyhanni.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "firmamentclient.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "live.sysinternals.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "skyblock-addons.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "pentest-pages.six-two.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "skyblocker.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "skyhanni.me",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "skyblocker.me",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "qelvhash.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "nextlevelagency.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "22lp1.784bcct.life",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "dleoxp.tos-cn-beijing.volces.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "elwqelwqele.duckdns.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "release-assets.githubusercontent.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "xy2-1469461062.cos.ap-jakarta.myqcloud.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "firebasestorage.googleapis.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "chromesex64.oss-cn-hongkong.aliyuncs.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "www.adnanrahim.co",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "growthpoint.co.tz",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "refund-nts-hometax.wuaze.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "cdn.jsdelivr.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "storage.googleapis.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "hhautoinvestment.co.tz",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "sail71.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "trail-99.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "roblox-executor.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "ios.qnios.cn",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "hgftuhfugefrkypkpadj.supabase.co",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "balladquartz.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "fern46.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "satinmaple4.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "linenquill.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "genddos.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "nfc-files.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "kishuu.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "hand.genddos.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "firo.to",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "nzf.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "studiogioeli.it",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "trek40.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "screenconnect.pro",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "busybox.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "static.filecr.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "render-96.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "post-49.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "taunahi.st",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "ftp.vietnam852.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "k.vietnam852.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "noithaticon.vn",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "casasmediterraneas.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "amcchina.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "runeliteplus.net",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "pub-9f713b44098e49fc88246a955a24dd58.r2.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "tk-1500200614.cos.ap-guangzhou.myqcloud.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "sugarfreedcup.co.za",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "thegeneralipsscanner.co",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "scope68.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "ilangademolition.co.za",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "fd2.eu",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "outline-willow.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "videoavarii17-sbs.pages.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "s53.eu",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "site.hfgjjkrewjk.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "havenleaf3.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "site.vietnam852.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "yy-1511015798.cos.ap-guangzhou.myqcloud.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "meadow-facet.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "s6k.hypstock.info",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "zuawjtuceszhrdvkgsrd.supabase.co",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "mm2027.oss-cn-hangzhou.aliyuncs.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "bonboncraft.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "pub-ad86ac82a03a47edba1b8c889708a32d.r2.dev",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "sugarfreedcupcake.co.za",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "tmcksa.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "drive.google.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "files.trade4rex.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "dashijie2026.oss-ap-southeast-7.aliyuncs.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "hll912-1484535448.cos.ap-hongkong.myqcloud.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "boramar.es",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "atomicplanets.cc",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "v120733.dpvps.com.au",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "sourcemirrors.org",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "imperia243.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "boost-19.com",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "1wvfp73huh.ufs.sh",
+   "severity": "medium",
+   "type": "domain"
+  },
+  {
+   "description": "URLhaus: hosts a malware URL that is still online",
+   "indicator": "goodlandfp.com",
+   "severity": "medium",
+   "type": "domain"
+  }
+ ],
+ "fetched_at": "2026-12-13T19:08:00Z",
+ "source": "urlhaus",
+ "url": "https://urlhaus-api.abuse.ch/v2/files/exports/<ABUSECH_AUTH_KEY>/recent.csv"
+}

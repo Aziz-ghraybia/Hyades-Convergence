@@ -11,6 +11,13 @@ spank-bots/
 *.tgz
 *.zip
 
+# downloaded third-party code and benchmark data (Kitsune-py + Mirai capture, see docs/MODELS.md)
+third_party/
+*.pcap
+*.pcapng
+*.npy
+*.Identifier
+
 # python / editors / OS
 __pycache__/
 *.pyc

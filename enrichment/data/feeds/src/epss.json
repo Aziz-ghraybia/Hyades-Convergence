@@ -1,0 +1,28 @@
+{
+ "count": 4,
+ "data": {
+  "CVE-2014-0160": {
+   "date": "2026-12-13",
+   "percentile": 0.99997,
+   "score": 0.99999
+  },
+  "CVE-2014-6271": {
+   "date": "2026-12-13",
+   "percentile": 0.99995,
+   "score": 0.99999
+  },
+  "CVE-2017-0144": {
+   "date": "2026-12-13",
+   "percentile": 0.99929,
+   "score": 0.98536
+  },
+  "CVE-2017-5638": {
+   "date": "2026-12-13",
+   "percentile": 0.99989,
+   "score": 0.99994
+  }
+ },
+ "fetched_at": "2026-12-13T19:03:38Z",
+ "source": "epss",
+ "url": "https://api.first.org/data/v1/epss?cve=CVE-2014-0160,CVE-2014-6271,CVE-2017-0144,CVE-2017-5638"
+}
