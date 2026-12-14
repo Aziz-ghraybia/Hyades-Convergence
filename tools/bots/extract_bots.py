@@ -28,6 +28,8 @@ SOURCES = {
     "azure_signin":     ("ms:aad:signin",        "cloud"),
     "o365":             ("ms:o365:management",   "cloud"),
     "aws_cloudtrail":   ("aws:cloudtrail",       "cloud"),
+    # DNS lookups seen by Splunk Stream (JSON lines), replayed by the network sensor sim-sensor
+    "dns":              ("stream:dns",           "dns"),
 }
 
 def epoch(s):
@@ -87,7 +89,44 @@ MARKERS = [
     ("sysmon", "user /add svcvnc", "Sysmon process: net.exe user /add svcvnc"),
     ("azure_signin", "104.207.83.63", "Azure AD sign-in from the attacker's Hong Kong IP"),
     ("aws_cloudtrail", "AKIAJOGCDXJ5NW5PXUPA", "CloudTrail: leaked web_admin access key used"),
+    ("dns", "coinhive.com", "DNS lookups of coinhive.com (browser cryptomining, ~13:38)"),
 ]
+
+def _dns_key(e):
+    """(client IP, first name asked, minute) of a stream:dns record, or None for records that are not a
+    lookup by a client (Stream's per-interval statistics rows have no query and no src_ip)."""
+    try:
+        d = json.loads(e["raw"])
+    except ValueError:
+        return None
+    q = d.get("query") or []
+    q = [q] if isinstance(q, str) else q
+    if not q or not d.get("src_ip"):
+        return None
+    return d["src_ip"], str(q[0]).lower().rstrip("."), (d.get("timestamp") or e.get("event_time") or "")[:16]
+
+def reduce_dns(events):
+    """Keep the first lookup of a name by a client in each minute, as a DNS sensor summarising its traffic
+    would: about 22k events for 09:00-16:00 instead of 218k (most are repeats and statistics rows)."""
+    out, seen = [], set()
+    for e in sorted(events, key=lambda e: e["t"]):
+        k = _dns_key(e)
+        if k and k not in seen:
+            seen.add(k); out.append(e)
+    return out
+
+REDUCERS = {"dns": reduce_dns}
+
+def reduce_all(events):
+    """Apply each source's reducer (only DNS has one); other sources pass unchanged."""
+    out = [e for e in events if e["sourcetype"] not in REDUCERS]
+    for label, fn in REDUCERS.items():
+        mine = [e for e in events if e["sourcetype"] == label]
+        if mine:
+            kept = fn(mine)
+            print(f"  {label}: kept {len(kept)} of {len(mine)} events after reduction", file=sys.stderr)
+            out += kept
+    return out
 
 def check_markers(events):
     """Warn loudly if the extracted window misses the known attack events."""
@@ -152,6 +191,7 @@ def main():
             print(f"  WARNING: {label} reached --cap {a.cap}; the END of the window is cut. "
                   f"Raise --cap or shorten the window.", file=sys.stderr)
 
+    events = reduce_all(events)
     events.sort(key=lambda e: e["t"])        # one merged timeline across sources
     check_markers(events)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)

@@ -1,0 +1,11 @@
+# DomURLs job: DomURLs_BERT encoder + trained head (domurls_job.py). Separate from the detection image
+# because of torch. CPU-only torch: the default PyPI build pulls ~3 GB of CUDA libraries.
+FROM python:3.12-slim
+WORKDIR /app
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch>=2.6,<3"
+COPY requirements-domurls.txt .
+RUN pip install --no-cache-dir -r requirements-domurls.txt
+COPY alert_schema.py domurls_job.py ./
+COPY domurls ./domurls
+ENV HF_HOME=/app/hf PYTHONUNBUFFERED=1
+CMD ["python", "-u", "domurls_job.py", "--dry-run"]

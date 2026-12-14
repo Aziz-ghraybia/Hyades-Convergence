@@ -15,6 +15,9 @@ from pydantic import BaseModel
 import core
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# incident rule names -> the detector that produced them (everything else: the Sigma rules engine)
+DETECTOR_OF = {"ueba": "model:ueba", "network_anomaly": "model:kitsune", "process_behavior": "model:process_behavior",
+               "sigmahq": "sigmahq", "domurls": "model:domurls"}
 
 def create_app(store=None, llm=None, use_env_llm=True):
     app = FastAPI(title="Hyades Convergence analyst")
@@ -41,6 +44,7 @@ def create_app(store=None, llm=None, use_env_llm=True):
             out.append({"incident_id": i["incident_id"], "title": i["title"], "priority": i["priority"],
                         "window": i["window"], "entity": i.get("entity"), "alert_count": i.get("alert_count"),
                         "event_count": i.get("event_count"), "rules": i.get("rules", []),
+                        "detectors": sorted({DETECTOR_OF.get(r, "sigma-rules") for r in i.get("rules", [])}),
                         "ticket": {"status": t["status"], "ticket_id": t["ticket_id"]} if t else None})
         return out
 
@@ -53,7 +57,9 @@ def create_app(store=None, llm=None, use_env_llm=True):
     @app.get("/api/incidents/{iid}")
     def incident(iid: str):
         inc = get_incident(iid)
-        return {"incident": inc, "alerts": app.state.store.alerts_of(inc), "ticket": app.state.store.ticket(iid)}
+        alerts = app.state.store.alerts_of(inc)
+        return {"incident": inc, "alerts": alerts, "ticket": app.state.store.ticket(iid),
+                "explain": core.explain(inc, alerts), "d3fend_names": core.D3FEND}
 
     @app.post("/api/incidents/{iid}/ticket")
     def ticket(iid: str):

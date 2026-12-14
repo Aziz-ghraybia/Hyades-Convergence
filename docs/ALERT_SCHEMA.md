@@ -19,7 +19,8 @@ later AI stages then work with it unchanged.
 | `sigma-rules` | `engine.py` | `soc-enriched`, ECS fields | Rule match, or burst over a threshold per group |
 | `model:process_behavior` | `process_model.py` | Sysmon process creation | Host and 30-minute window with flagged processes |
 | `sigmahq` | `sigmahq_job.py` | Sysmon `winlog.event_data` | Host and 30-minute window with SigmaHQ matches |
-| `model:kitsune` | `kitsune_job.py` | Packet records from a network sensor (Kafka `packets`) | Device and 30-minute window where at least 50 packets and 10% of its traffic are anomalous |
+| `model:kitsune` | `kitsune_job.py` | Packet records from a network sensor (Kafka `packets`); forwards anomalous packets through enrichment | Device and 30-minute window where at least 50 packets and 10% of its traffic are anomalous |
+| `model:domurls` | `domurls_job.py` | DNS lookups in `soc-enriched` (`event.dataset: dns`) | Client IP and registrable domain whose DomURLs score is at or above the trained threshold (domain not internal, not in the known list) |
 | `model:ueba` | `ueba.py` | Sign-ins and cloud activity (Azure AD, Office 365, CloudTrail, VPN, SSH) | User + source IP and 30-minute window with an unusual event |
 
 ## Fields
@@ -60,7 +61,8 @@ Some fields are specific to one detector and are kept outside the core:
 | `group`, `distinct` | `sigma-rules` | Values the rule grouped on, and distinct values counted (port scan). |
 | `indicators`, `max_event_score` | `model:process_behavior` | Indicator → number of events, and the highest event score. |
 | `matched_rules` | `sigmahq` | Every SigmaHQ rule that fired: id, title, level, events, technique. |
-| `capture`, `packets`, `anomalous_packets`, `protocols`, `threshold` | `model:kitsune` | Capture name, the device's packets in the window, how many were anomalous, by protocol, and Kitsune's threshold. `event_count` = anomalous packets; evidence = 100 of them (`packet-anomalies` index). |
+| `capture`, `packets`, `anomalous_packets`, `forwarded_packets`, `protocols`, `threshold` | `model:kitsune` | Capture name, the device's packets in the window, how many were anomalous, by protocol, and Kitsune's threshold. `forwarded_packets` | how many went into the pipeline. `event_count` = anomalous packets; evidence = 100 of the forwarded ones (in `soc-enriched`). |
+| `domain`, `names`, `lookups`, `resolved_ip`, `threshold`, `model` | `model:domurls` | Registrable domain, the names asked (up to 10), how many lookups by this client, the answers, the threshold and model used. `scores.domurls` = the score; `observables` = domain, names, answers (looked up by threat intel). |
 | `signals`, `outcomes`, `identity_sources`, `actions` | `model:ueba` | Signal -> number of events, success/failure counts, sources, top actions. |
 
 `make_alert()` refuses detector-specific fields that would overwrite a core field.

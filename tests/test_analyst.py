@@ -25,7 +25,8 @@ INCIDENT = {"incident_id": "INC-ABC123", "title": "Account misuse: bgist - 104.2
             "window": {"start": "2018-08-20T09:51:09Z", "end": "2018-08-20T09:58:07Z"}, "entity": {"source_ip": "104.207.83.63"},
             "technique": ["T1078", "T1078.004", "T9999"], "alert_ids": ["A1"], "event_count": 57, "compromise_indicator": True}
 D3FEND = {"D3-NI", "D3-ITF", "D3-OTF", "D3-AL", "D3-MFA", "D3-SPP", "D3-CDP", "D3-CR", "D3-CRO", "D3-PT", "D3-ST", "D3-EAL",
-          "D3-EDL", "D3-SJA", "D3-UAP", "D3-EF", "D3-FA", "D3-FHRA"}
+          "D3-EDL", "D3-SJA", "D3-UAP", "D3-EF", "D3-FA", "D3-FHRA",
+          "D3-DNSDL"}   # DNS Denylisting, checked on d3fend.mitre.org 2026-12-14
 
 class Playbooks(unittest.TestCase):
     def test_library_uses_only_verified_d3fend_ids(self):
@@ -42,11 +43,32 @@ class Playbooks(unittest.TestCase):
         self.assertIn("bgist", text); self.assertIn("104.207.83.63", text); self.assertNotIn("{", text)
         self.assertEqual([s["phase"] for s in steps], sorted((s["phase"] for s in steps), key=core.PHASE_ORDER.get))
 
+class Explain(unittest.TestCase):
+    def test_techniques_named_and_linked(self):
+        t = core.technique("T1078.004")
+        if core.ATTACK:
+            self.assertIn("Cloud Accounts", t["name"]); self.assertIn("initial-access", t["tactics"])
+        self.assertEqual(t["url"], "https://attack.mitre.org/techniques/T1078/004/")
+    def test_alert_reasons_and_intel_rows(self):
+        a = dict(ALERTS[0], signals={"impossible_travel": 1, "new_ip": 2},
+                 intel={"checked_at": "t", "mode": "live", "reputation": {"verdict": "suspicious"},
+                        "indicators": [{"indicator": "104.207.83.63", "provider": "abuseipdb", "verdict": "suspicious",
+                                        "score": 34, "details": {"totalReports": 12, "countryCode": "HK"}}]})
+        x = core.explain(INCIDENT, [a])
+        self.assertEqual(x["alerts"][0]["reasons"][:2], ["new ip (2 events)", "impossible travel (1 event)"])
+        self.assertIn("UEBA", x["alerts"][0]["about"])
+        row = x["intel"]["rows"][0]
+        self.assertEqual((row["provider"], row["verdict"], x["intel"]["overall"]), ("abuseipdb", "suspicious", "suspicious"))
+        self.assertIn("totalReports=12", row["details"])
+        self.assertIsNotNone(core.explain(INCIDENT, ALERTS)["intel"]["note"])        # not looked up yet: says so
+
 class Reports(unittest.TestCase):
     def test_template_report_without_model(self):
         r = core.build_report(INCIDENT, ALERTS)
         self.assertEqual(r["generated_by"], "template")
-        self.assertIn("bgist", r["summary"]); self.assertIn("compromise", r["summary"])
+        self.assertIn("model:ueba raised", r["summary"]); self.assertIn("104.207.83.63", r["summary"])
+        self.assertIn("T1078 Valid Accounts", r["summary"]) if core.ATTACK else None
+        self.assertGreater(r["summary"].count("\n"), 1)                     # one fact per line
         self.assertTrue(r["playbook"])
     def test_parse_json_tolerates_fences(self):
         self.assertEqual(core.parse_json('```json\n{"a": 1}\n```'), {"a": 1})
@@ -89,6 +111,8 @@ class Api(unittest.TestCase):
         c, store = self.client([json.dumps(GOOD)])
         self.assertEqual(c.get("/").status_code, 200)
         self.assertEqual([i["incident_id"] for i in c.get("/api/incidents").json()], ["INC-ABC123"])
+        store.incidents["INC-ABC123"]["rules"] = ["ueba", "win_account_created"]
+        self.assertEqual(c.get("/api/incidents").json()[0]["detectors"], ["model:ueba", "sigma-rules"])   # for the filter
         self.assertEqual(c.patch("/api/tickets/INC-ABC123", json={"status": "closed"}).status_code, 404)   # no ticket yet
         t = c.post("/api/incidents/INC-ABC123/ticket").json()
         self.assertTrue(t["report"]["generated_by"].startswith("llm:"))

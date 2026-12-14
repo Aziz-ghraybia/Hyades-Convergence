@@ -11,13 +11,16 @@ of needing the ~4 GB Splunk container. Validated against a real Splunk export: 3
 
   # add only Sysmon to an existing file (keeps its other sources, replaces any old Sysmon)
   python3 tools/bots/extract_from_journal.py --only sysmon --merge data/events.ndjson --out data/events.ndjson
+  # add DNS for the whole day (DomURLs, RUNBOOK section 19)
+  python3 tools/bots/extract_from_journal.py --start 2018-08-20T09:00:00Z --end 2018-08-20T16:00:00Z \
+      --only dns --merge data/events.ndjson --out data/events.ndjson
 
 BOTS_APP_DIR comes from .env (or --bots-dir). Times are UTC. Standard library only.
 """
 import argparse, datetime as dt, glob, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from journal_reader import read_journal
-from extract_bots import SOURCES, check_markers, epoch, load_env
+from extract_bots import SOURCES, check_markers, epoch, load_env, reduce_all
 
 def buckets(db_dir, start, end):
     """Bucket folders whose time range [earliest, latest] overlaps [start, end)."""
@@ -71,6 +74,7 @@ def main():
                            "event_time": dt.datetime.fromtimestamp(e["time"], dt.timezone.utc)
                                            .strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z",
                            "raw": e["raw"]})
+    events = reduce_all(events)
     for label in (a.only or SOURCES):
         print(f"{label:17s} {sum(1 for e in events if e['sourcetype'] == label):6d} events", file=sys.stderr)
 

@@ -75,4 +75,12 @@ class Reporting(unittest.TestCase):
                    ev=[f"q{i}" for i in range(100)], count=380068)]
         self.assertEqual(incidents.build_all(g)[0]["event_count"], 186062 + 380068)
 
+    def test_priority_explains_itself(self):
+        a = [alert(1, "ssh_bruteforce", "high", "1.1.1.1", "2018-08-20T10:00:00Z", "2018-08-20T10:05:00Z", ev=["e1"]),
+             alert(2, "ioc_activity", "medium", "1.1.1.1", "2018-08-20T10:02:00Z", "2018-08-20T10:06:00Z", ev=["e2"])]
+        p = incidents.build_all(a)[0]["priority"]
+        self.assertEqual(sum(f["points"] for f in p["factors"]), p["score"])
+        self.assertTrue(p["factors"][0]["reason"].startswith("highest alert level: high"))
+        self.assertTrue(any("corroborated" in f["reason"] for f in p["factors"]))
+
 if __name__ == "__main__": unittest.main()

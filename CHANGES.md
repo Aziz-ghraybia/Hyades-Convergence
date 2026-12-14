@@ -1,5 +1,32 @@
 # Changes
 
+## DNS source and DomURLs (2026-12-14)
+- New source `dns` (BOTS v3 `stream:dns`): extractor label with a reduction to one lookup per client,
+  name and minute (218k -> 22k for the day), Fluent Bit route, enrichment mapper (`dns.question.name`,
+  `dns.question.registered_domain`, type, response code, resolved IPs; IOC match on the queried name).
+  Replayed by `sim-sensor` (`--role dns`).
+- New detector `model:domurls` (`detection/domurls_job.py`, own image `Dockerfile.domurls`, Compose
+  service `domurls`): frozen DomURLs_BERT + logistic-regression head trained on 8,992 labelled domains,
+  threshold at 1% held-out false positives; known popular / advertising domains and internal names are
+  not scored; scores cached per domain. Lists in `detection/domurls/`, rebuilt by
+  `tools/models/domurls/build_lists.py`. `--baseline`: the same pipeline with a character n-gram model,
+  for comparison (measured on BOTS: AUC 0.80, 4 of 333 domains flagged). Alerts are medium; high with an
+  IOC match.
+- Incidents: "Suspicious domains looked up: ..." title. Console: DomURLs in the detector filter, why each
+  alert fired (score, threshold, names, answers), playbook for T1071 with D3FEND DNS Denylisting.
+- RUNBOOK section 19, MODELS.md "DomURLs on DNS lookups". 152 tests.
+
+## Console transparency (2026-12-14)
+- Incident list and incident view scroll independently; the list keeps its position. Filters: text
+  (title, IP, user, host, id), priority, ticket status, detector; "x of y incidents".
+- Incidents store `priority.factors`: every point of the score with its reason (scores unchanged).
+- Console: why this priority, ATT&CK techniques with names, tactics and links (from the synced ATT&CK
+  data), D3FEND names, every alert with why it fired and its evidence samples, threat intel per
+  indicator and provider.
+- Template summaries: one concrete line per alert (time, detector, entity, signals / rules /
+  indicators). Model prompt: what, who, when, how detected, techniques by name, confidence, unknowns;
+  the model also receives technique names, the priority breakdown and threat-intel answers.
+
 ## Kitsune: saved model, outbox, duplicate packets (2026-12-14)
 - `kitsune_job.py --save-model` keeps the trained model + threshold (`data/kitsune/kitsune_mirai.pkl`);
   `--model` reuses it (warm-up before flagging, then identical alerts); every run writes an outbox,

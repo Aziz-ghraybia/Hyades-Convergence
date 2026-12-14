@@ -1,0 +1,6 @@
+# DomURLs job only (its own image, Dockerfile.domurls). torch is installed first from PyTorch's CPU-only index.
+transformers==5.27.1
+scikit-learn==1.9.1
+numpy==2.5.3
+scipy==1.18.1
+opensearch-py==2.6.0

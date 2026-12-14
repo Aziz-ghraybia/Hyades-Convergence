@@ -12,7 +12,7 @@ what was found when those results were checked, and what is now running on real 
 | Authentication rules | F1 0.99 (synthetic) | Synthetic data is trivially separable (see below) | Brute force already covered by Sigma rules; spray / impossible travel to add as Sigma rules |
 | UEBA (z-score) | F1 0.80 (synthetic) | Same synthetic-data issue; on BOTS the Windows logons hold almost no people | **Rebuilt as identity analytics on real BOTS cloud and VPN sign-ins: 7 of 8 attacker sources alerted, 2 of 53 others** (below). `detection/ueba.py`, in the pipeline |
 | DeepLog | F1 0.43 (HDFS) | **Retrained on real BOTS Windows hosts: 5,168 of 5,176 detections are "key never seen", which a plain novelty rule matches with less noise** | Evaluated, **not deployed** (below). Tools in `tools/models/` |
-| DomURLs_BERT | F1 0.96 (62 malicious test URLs) | Plausible, small test | Weak fit: Apache gives paths, not domains; decoded C2 URLs from Sysmon are a better input |
+| DomURLs_BERT | F1 0.96 (62 malicious test URLs) | Plausible but small (200 test URLs), fine-tuned model not kept, and our logs hold almost no URLs (Apache: paths; Sysmon: 4 host names) | **On DNS lookups**: new source (BOTS v3 `stream:dns`), frozen encoder + head trained on 8,992 labelled domains, threshold at 1% held-out false positives (below). `detection/domurls_job.py`, in the pipeline |
 | Kitsune | "ready with caveat" | **Labels were wrong, not the model**: packets 70,000-100,000 marked attack are normal traffic | **Re-run on the full capture with per-packet labels: ROC AUC 0.99, 0.19% false alarms before the infection, first alert 137 packets after it** (below). **In the pipeline as the network gatekeeper**: forwards 0.17% of packets, alerts only on the infected camera |
 | EMBER (ELF) | F1 0.97 | Sound: official model, official test set, ROC AUC 0.995 on 3,000 files; threshold picked on the same sample | Standalone (no files in the pipeline); report AUC and the fixed 0.5 threshold (below) |
 
@@ -98,6 +98,49 @@ pipeline sees no files.
 Labels are per sequence window, with the session label copied onto every window. Most windows of
 an anomalous session are normal, so recall looks low. DeepLog's own evaluation flags a session
 when any of its windows is flagged; re-score that way before comparing.
+
+## DomURLs on DNS lookups
+
+### Why DNS, and why not the colleague's setup
+DomURLs_BERT is published as an encoder only (no malicious/benign output). The benchmark fine-tuned all
+of BERT for 2 epochs on 1,000 phishing/benign URLs; that model was not kept, and fine-tuning 110M
+parameters does not fit beside the stack in the 1.3 GB WSL has free. Our sources also hold almost no
+URLs: Apache logs have paths, Sysmon names 4 destination hosts. BOTS v3 has DNS lookups (`stream:dns`,
+218k records, 5,132 names), so DNS became the input: the domain a client asked for, judged by name.
+
+### Method
+- **Input**: one lookup per client, name and minute (about 22,400 for 09:00-16:00), grouped by client IP
+  and registrable domain (`ws014.coinhive.com` -> `coinhive.com`, Public Suffix List via tldextract).
+- **Not scored**: the organisation's domain, names with no public suffix (`.localdomain`, AWS host names),
+  reverse lookups, and `known_domains.txt.gz`: Chrome UX Report top 100k sites + Disconnect's advertising /
+  analytics domains (84,083). These are scored by nothing; a name model alerting on them would be noise.
+- **Model**: DomURLs_BERT frozen; a domain's vector is the mean of its last-layer token vectors; a
+  logistic regression (standardised features, balanced classes) is the head.
+- **Labels** (`detection/domurls/train_domains.csv`, rebuilt by `tools/models/domurls/build_lists.py`):
+  benign 3,000 CrUX top-50k sites + 1,500 Disconnect ad/analytics domains (so ad networks' odd names are
+  learnt as normal); malicious 4,500 active phishing domains (Phishing.Database) minus anything on CrUX or
+  Disconnect (phishing hosted on big platforms). Disconnect's Cryptomining category is left out of both.
+- **Threshold**: 80/20 split; the threshold is the lowest score keeping held-out false positives <= 1%;
+  the saved head is refit on all labelled domains. None of the BOTS v3 domains discussed below is in
+  the labels or the known list (a test checks this).
+
+### What a name model can and cannot see
+Baseline on the same labels and the same pipeline (`domurls_job.py --baseline`: character 2-5-gram
+TF-IDF, 2,048 features, same head and threshold rule), measured on the BOTS v3 day (09:00-16:00, 22,413
+lookups, 735 registrable domains: 400 known, 2 internal, 333 scored):
+- held-out: ROC AUC 0.80; at the chosen threshold (0.9993) 0.9% false positives, 96% precision, 23%
+  recall. Most phishing domains are hacked ordinary sites (`djbservices.com`) whose names look normal,
+  so a name model catches the generated or deceptive-looking part only.
+- BOTS day: 4 of 333 domains above the threshold, 5 alerts. `kw34h-lithi-owo.tk` (15:14) and
+  `acrobatverify.com` (15:04, 3 lookups), both from 172.16.197.137, the host that also looked up
+  `dereksing.top` (ranked 34th) and `platinum-casino.ru` (108th); `ageverify.co` (an age-verification
+  service, benign); `secureserver.net` (GoDaddy hosting, benign, 2 clients). `coinhive.com` ranks 135th:
+  a clean, well-formed name.
+
+That is the expected split of work: names that look generated or deceptive are the model's; known-bad
+services with ordinary names are the IOC feeds' and the threat-intel lookup's (`coinhive.com` is looked up
+when it is an alert observable). DomURLs_BERT results (`--train` and `--dry-run` output): to be added from
+the run on the project machine, next to these.
 
 ## Process behavior on real BOTS v3 Sysmon
 

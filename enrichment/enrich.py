@@ -5,6 +5,10 @@ enrich_record(rec, ctx) takes one record as Fluent Bit wrote it to Kafka
 IOC / asset / technique-hint context attached.
 """
 import csv, ipaddress, json, os, re
+try:
+    import tldextract                  # in the enrichment image; optional for running the tests elsewhere
+except ImportError:
+    tldextract = None
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
@@ -483,7 +487,84 @@ def map_aws_cloudtrail(d, doc):
     put(doc, "cloud.region", d.get("awsRegion"))
     put(doc, "cloud.account.id", d.get("recipientAccountId") or ui.get("accountId"))
 
-JSON_MAPPERS = {"azure_signin": map_azure_signin, "o365": map_o365, "aws_cloudtrail": map_aws_cloudtrail}
+def _net_side(doc, side, ip, mac, port):
+    if ip and valid_ip(ip):
+        put(doc, f"{side}.ip", ip)
+    put(doc, f"{side}.mac", mac)
+    put(doc, f"{side}.port", to_int(port))
+
+def map_network_packets(d, doc):
+    """An anomalous packet forwarded by the network sensor (Kitsune decided it should not stay)."""
+    put(doc, "event.action", "anomalous-packet")
+    doc["event"]["category"] = ["network"]
+    kind = d.get("kind") or ""
+    put(doc, "network.protocol", kind)
+    put(doc, "network.transport", kind.split("/")[0].split("-")[0] or None)
+    put(doc, "network.bytes", to_int(d.get("frame.len")))
+    _net_side(doc, "source", d.get("ip.src") or d.get("ipv6.src") or d.get("arp.src.proto_ipv4"), d.get("eth.src"),
+              d.get("tcp.srcport") or d.get("udp.srcport"))
+    _net_side(doc, "destination", d.get("ip.dst") or d.get("ipv6.dst") or d.get("arp.dst.proto_ipv4"), d.get("eth.dst"),
+              d.get("tcp.dstport") or d.get("udp.dstport"))
+    doc["kitsune"] = {"rmse": d.get("kitsune.rmse"), "threshold": d.get("kitsune.threshold"),
+                      "capture": d.get("capture"), "packet": d.get("seq")}
+
+def map_network_summary(d, doc):
+    """One device's traffic over 30 minutes, as counted by the network sensor (most packets stay there)."""
+    put(doc, "event.action", "traffic-summary")
+    doc["event"]["category"] = ["network"]
+    put(doc, "event.start", d.get("window_start")); put(doc, "event.end", d.get("window_end"))
+    dev = d.get("device") or ""
+    if valid_ip(dev):
+        put(doc, "source.ip", dev)
+    else:
+        put(doc, "source.mac", dev)
+    put(doc, "network.packets", to_int(d.get("packets")))
+    doc["kitsune"] = {"anomalous": to_int(d.get("anomalous")), "forwarded": to_int(d.get("forwarded")),
+                      "protocols": d.get("protocols") or "", "threshold": d.get("kitsune.threshold"),
+                      "capture": d.get("capture")}
+
+# registrable domain ('ws014.coinhive.com' -> 'coinhive.com') from the Public Suffix List snapshot that
+# ships with tldextract: no download at run time. Internal names ('sepmserver.localdomain', AWS host
+# names, bare IPs) have no public suffix and give ''.
+_TLD = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None) if tldextract else None
+
+PRIVATE_SUFFIXES = {"arpa", "local", "localdomain", "internal", "lan", "home", "corp", "localhost"}
+
+def registered_domain(name):
+    name = (name or "").strip().lower().rstrip(".")
+    if not name or valid_ip(name) or name.rsplit(".", 1)[-1] in PRIVATE_SUFFIXES:
+        return ""
+    if _TLD:
+        return _TLD(name).top_domain_under_public_suffix
+    parts = name.split(".")             # without tldextract: last two labels (wrong for co.uk and the like)
+    return ".".join(parts[-2:]) if len(parts) > 1 and parts[-1].isalpha() and len(parts[-1]) > 1 else ""
+
+def map_dns(d, doc):
+    """A DNS lookup seen by the network sensor (Splunk Stream): who asked, which name, what came back."""
+    put(doc, "event.action", "dns-query")
+    doc["event"]["category"] = ["network"]
+    put(doc, "network.protocol", "dns")
+    put(doc, "network.transport", (d.get("transport") or "").lower() or None)
+    _net_side(doc, "source", d.get("src_ip"), d.get("src_mac"), d.get("src_port"))
+    _net_side(doc, "destination", d.get("dest_ip"), d.get("dest_mac"), d.get("dest_port"))
+    q = d.get("query") or []
+    q = [q] if isinstance(q, str) else q
+    qt = d.get("query_type") or []
+    qt = [qt] if isinstance(qt, str) else qt
+    if q:
+        name = str(q[0]).lower().rstrip(".")
+        put(doc, "dns.question.name", name)
+        put(doc, "dns.question.registered_domain", registered_domain(name) or None)
+    put(doc, "dns.question.type", qt[0] if qt else None)
+    put(doc, "dns.response_code", d.get("reply_code"))
+    ips = d.get("host_addr") or []
+    ips = [ips] if isinstance(ips, str) else ips
+    resolved = [ip for ip in ips if valid_ip(ip)]
+    if resolved:
+        put(doc, "dns.resolved_ip", resolved[:10])
+
+JSON_MAPPERS = {"azure_signin": map_azure_signin, "o365": map_o365, "aws_cloudtrail": map_aws_cloudtrail,
+                "network_packets": map_network_packets, "network_summary": map_network_summary, "dns": map_dns}
 
 MAPPERS = {"cisco_asa": map_cisco_asa, "windows_security": map_windows,
            "linux_auth": map_linux, "apache_access": map_apache, "sysmon": map_sysmon}
@@ -548,13 +629,16 @@ def enrich_record(rec, ctx):
     # domains: exact host or any parent domain, dict lookups only (no scan of the whole list)
     url = doc.get("url", {})
     host = url.get("domain") or (re.match(r"^[a-z]+://([^/:?#]+)", url.get("original", ""), re.I) or [None, None])[1]
+    dfield = "url.domain"
+    if not host and doc.get("dns", {}).get("question", {}).get("name"):
+        host, dfield = doc["dns"]["question"]["name"], "dns.question.name"
     if host:
         parts = host.lower().split(".")
         for j in range(len(parts) - 1):
             cand = ".".join(parts[j:])
             i = ctx.ioc.get(cand)
             if i and i["type"] == "domain":
-                matches.append({"field": "url.domain", "indicator": cand, "type": "domain",
+                matches.append({"field": dfield, "indicator": cand, "type": "domain",
                                 "source": i["source"], "severity": i["severity"]})
                 break
     # indicators decoded out of an encoded command (Sysmon) are matched too

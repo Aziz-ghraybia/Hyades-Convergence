@@ -5,34 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hyades Convergence - analyst</title>
 <style>
-:root { --bg:#f6f6f4; --card:#fff; --text:#1d1d1b; --muted:#6b6b66; --border:#e2e2dc; --accent:#185fa5;
-  --crit:#a32d2d; --crit-bg:#fcebeb; --high:#854f0b; --high-bg:#faeeda; --med:#0c447c; --med-bg:#e6f1fb; --ok:#3b6d11; --ok-bg:#eaf3de; }
-@media (prefers-color-scheme: dark) { :root { --bg:#151515; --card:#1f1f1f; --text:#ededed; --muted:#9a9a95; --border:#333;
-  --accent:#85b7eb; --crit:#f09595; --crit-bg:#3a1a1a; --high:#fac775; --high-bg:#3a2a10; --med:#85b7eb; --med-bg:#14263a; --ok:#97c459; --ok-bg:#1d2a12; } }
+:root { --bg:#f6f6f4; --card:#fff; --sub:#fafaf8; --text:#1d1d1b; --muted:#6b6b66; --border:#e2e2dc; --accent:#185fa5;
+  --crit:#a32d2d; --crit-bg:#fcebeb; --high:#854f0b; --high-bg:#faeeda; --med:#0c447c; --med-bg:#e6f1fb; --ok:#3b6d11; --ok-bg:#eaf3de;
+  --pur:#3c3489; --pur-bg:#eeedfe; }
+@media (prefers-color-scheme: dark) { :root { --bg:#151515; --card:#1f1f1f; --sub:#242424; --text:#ededed; --muted:#9a9a95; --border:#333;
+  --accent:#85b7eb; --crit:#f09595; --crit-bg:#3a1a1a; --high:#fac775; --high-bg:#3a2a10; --med:#85b7eb; --med-bg:#14263a; --ok:#97c459; --ok-bg:#1d2a12;
+  --pur:#cecbf6; --pur-bg:#26215c; } }
 * { box-sizing: border-box; }
 body { margin:0; font:15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
 header { display:flex; align-items:center; justify-content:space-between; padding:14px 24px; border-bottom:1px solid var(--border); background:var(--card); }
 header h1 { font-size:17px; font-weight:600; margin:0; } header span { color:var(--muted); font-size:13px; }
-main { display:grid; grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); gap:20px; padding:20px 24px; }
+body { height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+main { flex:1; min-height:0; display:grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap:20px; padding:16px 24px 0; }
+.pane { min-height:0; overflow-y:auto; padding-bottom:20px; scrollbar-gutter:stable; }
+.left { display:flex; flex-direction:column; min-height:0; }
+.filters { display:grid; grid-template-columns: 1fr 1fr; gap:6px; padding-bottom:10px; }
+.filters input { grid-column: 1 / -1; font:inherit; font-size:13.5px; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); }
+.filters select { width:100%; }
+.filters .count { grid-column: 1 / -1; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+.filters .count a { cursor:pointer; }
 .list { display:flex; flex-direction:column; gap:8px; }
+.left .list { flex:1; min-height:0; }           /* fill the column and scroll inside it */
+.list .row { flex-shrink:0; }
 .row { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 12px; cursor:pointer; }
 .row:hover { border-color:var(--muted); } .row.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
 .row .t { font-size:13.5px; margin:4px 0 2px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
 .row .m { font-size:12px; color:var(--muted); }
-.pill { display:inline-block; font-size:11.5px; padding:1px 8px; border-radius:20px; margin-right:4px; }
-.critical { background:var(--crit-bg); color:var(--crit); } .high { background:var(--high-bg); color:var(--high); }
-.medium, .low { background:var(--med-bg); color:var(--med); } .st { background:var(--ok-bg); color:var(--ok); }
+.pill { display:inline-block; font-size:11.5px; padding:1px 8px; border-radius:20px; margin-right:4px; background:var(--sub); border:1px solid var(--border); }
+.critical, .malicious { background:var(--crit-bg); color:var(--crit); border-color:transparent; }
+.high, .suspicious { background:var(--high-bg); color:var(--high); border-color:transparent; }
+.medium, .low { background:var(--med-bg); color:var(--med); border-color:transparent; }
+.st, .benign { background:var(--ok-bg); color:var(--ok); border-color:transparent; }
+.det { background:var(--pur-bg); color:var(--pur); border-color:transparent; }
 .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }
-.card h2 { font-size:17px; margin:6px 0 10px; font-weight:600; } .card h3 { font-size:14px; margin:18px 0 6px; font-weight:600; }
-.muted { color:var(--muted); font-size:13px; }
+.card h2 { font-size:18px; margin:6px 0 4px; font-weight:600; line-height:1.4; }
+section.part { margin-top:22px; } section.part > h3 { font-size:14px; margin:0 0 8px; font-weight:600; }
+.muted { color:var(--muted); font-size:13px; } .small { font-size:13px; }
 button, select { font:inherit; font-size:13.5px; padding:6px 12px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; }
 button.primary { background:var(--text); color:var(--card); border-color:var(--text); }
 button:disabled { opacity:.6; cursor:wait; }
-.actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:12px 0; }
-ol.pb { padding-left:20px; margin:6px 0; } ol.pb li { margin:6px 0; }
-.phase { font-size:11.5px; color:var(--muted); text-transform:lowercase; margin-right:6px; }
-.d3 { font-size:11.5px; color:var(--accent); margin-left:6px; }
-table { width:100%; border-collapse:collapse; font-size:13px; } td, th { text-align:left; padding:5px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+.actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+ol.pb { padding-left:22px; margin:6px 0; } ol.pb li { margin:8px 0; }
+.phase { font-size:11.5px; padding:0 7px; border-radius:10px; background:var(--sub); border:1px solid var(--border); color:var(--muted); margin-right:6px; }
+.d3 { display:inline-block; font-size:12px; color:var(--accent); margin:2px 8px 0 0; }
+table { width:100%; border-collapse:collapse; font-size:13px; } td, th { text-align:left; padding:6px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+th { font-weight:600; color:var(--muted); font-size:12px; }
+a { color:var(--accent); }
+.factor { display:flex; gap:10px; font-size:13.5px; padding:3px 0; } .factor b { min-width:28px; text-align:right; color:var(--accent); font-weight:600; }
+.alert { border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin:8px 0; background:var(--sub); }
+.alert .head { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.alert .head .title { font-weight:600; font-size:13.5px; }
+.alert ul { margin:6px 0; padding-left:20px; font-size:13px; }
+pre { font:12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background:var(--card); border:1px solid var(--border); border-radius:8px;
+  padding:8px 10px; margin:6px 0 0; white-space:pre-wrap; word-break:break-all; max-height:140px; overflow:auto; }
+.summary { font-size:14.5px; line-height:1.7; white-space:pre-line; }
 textarea { width:100%; font:inherit; font-size:13.5px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); }
 .err { color:var(--crit); font-size:13px; }
 </style>
@@ -40,35 +66,123 @@ textarea { width:100%; font:inherit; font-size:13.5px; padding:8px; border-radiu
 <body>
 <header><h1>Hyades Convergence: analyst console</h1><span id="health"></span></header>
 <main>
-  <section class="list" id="list" aria-label="Incidents"><p class="muted">Loading incidents...</p></section>
-  <section id="detail"><div class="card"><p class="muted">Select an incident.</p></div></section>
+  <div class="left">
+    <div class="filters" role="search" aria-label="Filter incidents">
+      <input id="f-text" type="search" placeholder="Search title, IP, user, host, incident id">
+      <select id="f-prio" aria-label="Priority"><option value="">All priorities</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select>
+      <select id="f-status" aria-label="Ticket status"><option value="">Any ticket status</option><option value="none">No ticket</option>
+        <option value="new">New</option><option value="in_progress">In progress</option><option value="closed">Closed</option><option value="false_positive">False positive</option></select>
+      <select id="f-det" aria-label="Detector" style="grid-column: 1 / -1"><option value="">All detectors</option>
+        <option value="sigma-rules">Sigma rules</option><option value="sigmahq">SigmaHQ</option><option value="model:process_behavior">Process model</option>
+        <option value="model:ueba">UEBA (identity)</option><option value="model:kitsune">Kitsune (network)</option>
+        <option value="model:domurls">DomURLs (DNS)</option></select>
+      <div class="count"><span id="f-count"></span><a id="f-clear">Clear filters</a></div>
+    </div>
+    <section class="list pane" id="list" aria-label="Incidents"><p class="muted">Loading incidents...</p></section>
+  </div>
+  <section id="detail" class="pane"><div class="card"><p class="muted">Select an incident.</p></div></section>
 </main>
 <script>
 const $ = (tag, attrs = {}, ...kids) => {            // build DOM safely: all text goes in as text, never as HTML
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) { if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v); }
-  for (const k of kids.flat()) if (k !== null && k !== undefined) el.append(k instanceof Node ? k : String(k));
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) el.append(k instanceof Node ? k : String(k));
   return el;
 };
 const api = async (path, opts) => { const r = await fetch(path, opts); if (!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); };
 const label = s => ({new: "new", in_progress: "in progress", closed: "closed", false_positive: "false positive"}[s] || s);
+const when = ts => ts ? ts.replace("T", " ").slice(0, 19) + " UTC" : "?";
+const num = n => Number(n || 0).toLocaleString();
+const part = (title, ...kids) => $("section", {class: "part"}, $("h3", {}, title), ...kids);
 let selected = null;
 
+let incidents = [];
+const F = id => document.getElementById(id);
+function matches(i) {
+  const q = F("f-text").value.trim().toLowerCase(), pr = F("f-prio").value, st = F("f-status").value, det = F("f-det").value;
+  if (pr && i.priority.label !== pr) return false;
+  if (st && (st === "none" ? i.ticket : !i.ticket || i.ticket.status !== st)) return false;
+  if (det && !(i.detectors || []).includes(det)) return false;
+  if (q) {
+    const hay = [i.title, i.incident_id, ...Object.values(i.entity || {})].join(" ").toLowerCase();
+    if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
 async function loadList() {
+  incidents = await api("/api/incidents");
+  render();
+}
+function render() {
   const list = document.getElementById("list");
-  const incs = await api("/api/incidents");
+  const keep = list.scrollTop;                  // redrawing the rows must not move the list
+  const incs = incidents.filter(matches);
+  F("f-count").textContent = `${incs.length} of ${incidents.length} incident(s)`;
   list.replaceChildren(...(incs.length ? incs.map(i => $("div", {class: "row" + (i.incident_id === selected ? " sel" : ""), onclick: () => open(i.incident_id)},
-      $("span", {class: "pill " + i.priority.label}, i.priority.label),
+      $("span", {class: "pill " + i.priority.label}, `${i.priority.label} ${i.priority.score}`),
       i.ticket ? $("span", {class: "pill st"}, label(i.ticket.status)) : $("span", {class: "pill"}, "no ticket"),
       $("div", {class: "t"}, i.title),
-      $("div", {class: "m"}, `${i.window.start.slice(0, 16).replace("T", " ")} · ${i.alert_count} alert(s) · ${Number(i.event_count).toLocaleString()} event(s)`)))
-    : [$("p", {class: "muted"}, "No incidents yet. Run the detection jobs and incidents.py first.")]));
+      $("div", {class: "m"}, `${when(i.window.start).slice(0, 16)} · ${i.alert_count} alert(s) · ${num(i.event_count)} event(s)`)))
+    : [$("p", {class: "muted"}, incidents.length ? "No incident matches these filters." : "No incidents yet. Run the detection jobs and incidents.py first.")]));
+  list.scrollTop = keep;
+}
+["f-text", "f-prio", "f-status", "f-det"].forEach(id => F(id).addEventListener("input", render));
+F("f-clear").addEventListener("click", () => { ["f-text", "f-prio", "f-status", "f-det"].forEach(id => F(id).value = ""); render(); });
+
+function priorityPart(i, x) {
+  const f = x.priority_factors;
+  if (!f) return part("Why this priority", $("p", {class: "muted"}, "Rebuild the incidents (incidents.py) to see the breakdown."));
+  return part(`Why ${i.priority.label} (score ${i.priority.score})`,
+    ...f.map(r => $("div", {class: "factor"}, $("b", {}, `+${r.points}`), $("span", {}, r.reason))),
+    $("p", {class: "muted"}, "Score ≥ 6 critical, 5 high, 3-4 medium."));
 }
 
-function ticketView(t) {
+function techniquesPart(x) {
+  if (!x.techniques.length) return null;
+  return part(`ATT&CK techniques (${x.techniques.length})`, $("table", {},
+    $("tr", {}, $("th", {}, "ID"), $("th", {}, "Technique"), $("th", {}, "Tactic")),
+    ...x.techniques.map(t => $("tr", {},
+      $("td", {}, $("a", {href: t.url, target: "_blank", rel: "noopener"}, t.id)), $("td", {}, t.name), $("td", {}, t.tactics.join(", "))))));
+}
+
+function alertsPart(x) {
+  return part(`Alerts and evidence (${x.alerts.length})`, ...x.alerts.map(a => {
+    const e = a.entity || {};
+    const who = [e.user && `user ${e.user}`, e.actor && e.actor !== e.user && `actor ${e.actor}`, e.host && `host ${e.host}`, e.source_ip && `source ${e.source_ip}`].filter(Boolean).join(" · ");
+    return $("div", {class: "alert"},
+      $("div", {class: "head"}, $("span", {class: "pill det", title: a.about}, a.detector), $("span", {class: "pill " + a.level}, a.level),
+        a.reputation && a.reputation !== "unknown" ? $("span", {class: "pill " + a.reputation}, `intel: ${a.reputation}`) : null,
+        $("span", {class: "title"}, a.title)),
+      $("div", {class: "muted"}, `${when(a.window.start)} → ${when(a.window.end)} · ${num(a.events)} event(s) · ${who}`),
+      $("div", {class: "muted"}, a.about),
+      $("div", {class: "small"}, $("b", {}, "Why it fired")), $("ul", {}, ...a.reasons.map(r => $("li", {}, r))),
+      a.samples.length ? [$("div", {class: "small"}, $("b", {}, "Evidence samples")), ...a.samples.slice(0, 2).map(s => $("pre", {}, s))] : null);
+  }));
+}
+
+function intelPart(x) {
+  const it = x.intel;
+  if (!it.rows.length) return part("Threat intel", $("p", {class: "muted"}, it.note || "No public IP or domain in this incident: nothing to look up."));
+  return part("Threat intel",
+    $("p", {class: "small"}, "Overall: ", $("span", {class: "pill " + (it.overall || "")}, it.overall || "unknown"),
+      $("span", {class: "muted"}, ` · checked ${it.checked.join(", ")}`)),
+    $("table", {}, $("tr", {}, $("th", {}, "Indicator"), $("th", {}, "Provider"), $("th", {}, "Verdict"), $("th", {}, "Score"), $("th", {}, "Details")),
+      ...it.rows.map(r => $("tr", {}, $("td", {}, r.indicator), $("td", {}, r.provider), $("td", {}, $("span", {class: "pill " + r.verdict}, r.verdict)),
+        $("td", {}, r.score ?? ""), $("td", {class: "muted"}, r.details)))),
+    $("p", {class: "muted"}, "BOTS v3 dates from 2018: today's reputation of these addresses may not describe them then."));
+}
+
+function ticketPart(id, t, d3names, reload) {
+  const err = $("p", {class: "err"});
+  const gen = $("button", {class: "primary", onclick: async () => {
+    gen.disabled = true; gen.textContent = "Writing...";
+    try { await api(`/api/incidents/${id}/ticket`, {method: "POST"}); await reload(); }
+    catch (e) { err.textContent = "Couldn't write the ticket: " + e.message; gen.disabled = false; gen.textContent = "Try again"; } }},
+    t ? "Regenerate ticket" : "Write ticket");
+  if (!t) return part("Ticket", $("p", {class: "muted"}, "No ticket yet: write one to get a summary and a response playbook."), $("div", {class: "actions"}, gen), err);
   const r = t.report;
-  const steps = (r.playbook || []).map(s => $("li", {}, $("span", {class: "phase"}, s.phase), s.text,
-    ...(s.d3fend || []).map(d => $("span", {class: "d3", title: "MITRE D3FEND technique"}, d))));
+  const steps = (r.playbook || []).map(s => $("li", {}, $("span", {class: "phase"}, s.phase), s.text, $("br"),
+    ...(s.d3fend || []).map(d => $("span", {class: "d3", title: "MITRE D3FEND"}, `${d} ${d3names[d] || ""}`))));
   const status = $("select", {"aria-label": "Ticket status"}, ...["new", "in_progress", "closed", "false_positive"].map(s => {
     const o = $("option", {value: s}, label(s)); if (s === t.status) o.selected = true; return o; }));
   const note = $("textarea", {rows: 2, placeholder: "Add a note for the next analyst"});
@@ -77,39 +191,36 @@ function ticketView(t) {
     save.disabled = true;
     try { await api(`/api/tickets/${t.incident_id}`, {method: "PATCH", headers: {"Content-Type": "application/json"},
             body: JSON.stringify({status: status.value, note: note.value.trim() || null})});
-          msg.textContent = "Saved"; note.value = ""; await loadList(); await open(t.incident_id); }
-    catch (e) { msg.textContent = "Couldn't save: " + e.message; } finally { save.disabled = false; } }}, "Save");
-  return $("div", {},
-    $("h3", {}, `Ticket ${t.ticket_id}`),
-    $("p", {class: "muted"}, `Written by ${r.generated_by} · playbooks: ${(r.playbook_templates || []).join(", ")} · updated ${t.updated}`),
-    $("h3", {}, "Summary"), $("p", {}, r.summary),
-    $("h3", {}, "Response playbook (NIST SP 800-61 phases, MITRE D3FEND)"), $("ol", {class: "pb"}, ...steps),
-    (r.notes && r.notes.length) ? [$("h3", {}, "Open questions"), $("ul", {}, ...r.notes.map(n => $("li", {}, n)))] : null,
-    (r.checks && r.checks.length) ? $("p", {class: "muted"}, "Checks: " + r.checks.join("; ")) : null,
-    $("h3", {}, "Analyst"), $("div", {class: "actions"}, status, save, msg), note,
-    (t.analyst_notes || []).length ? $("ul", {}, ...t.analyst_notes.map(n => $("li", {class: "muted"}, `${n.at}: ${n.text}`))) : null);
+          msg.textContent = "Saved"; await reload(); }
+    catch (e) { msg.textContent = "Couldn't save: " + e.message; save.disabled = false; } }}, "Save");
+  return [
+    part(`Ticket ${t.ticket_id}`, $("p", {class: "muted"}, `Written by ${r.generated_by} · updated ${when(t.updated)}`),
+      $("p", {class: "summary"}, r.summary),
+      (r.checks && r.checks.length) ? $("p", {class: "muted"}, "Checks: " + r.checks.join("; ")) : null,
+      $("div", {class: "actions"}, gen), err),
+    part(`Response playbook (${(r.playbook_templates || []).join(", ")})`,
+      $("p", {class: "muted"}, "NIST SP 800-61 phases, MITRE D3FEND techniques. Guidance for the analyst: nothing is done automatically."),
+      $("ol", {class: "pb"}, ...steps)),
+    (r.notes && r.notes.length) ? part("Open questions", $("ul", {}, ...r.notes.map(n => $("li", {}, n)))) : null,
+    part("Analyst", $("div", {class: "actions"}, status, save, msg), note,
+      (t.analyst_notes || []).length ? $("ul", {}, ...t.analyst_notes.map(n => $("li", {class: "muted"}, `${when(n.at)}: ${n.text}`))) : null)];
 }
 
 async function open(id) {
   selected = id;
-  document.querySelectorAll(".row").forEach(r => r.classList.remove("sel"));
   const d = await api(`/api/incidents/${id}`);
-  const i = d.incident;
-  const err = $("p", {class: "err"});
-  const gen = $("button", {class: "primary", onclick: async () => {
-    gen.disabled = true; gen.textContent = "Writing...";
-    try { await api(`/api/incidents/${id}/ticket`, {method: "POST"}); await loadList(); await open(id); }
-    catch (e) { err.textContent = "Couldn't write the ticket: " + e.message; gen.disabled = false; gen.textContent = "Try again"; } }},
-    d.ticket ? "Regenerate ticket" : "Write ticket");
-  const alerts = $("table", {}, $("tr", {}, $("th", {}, "Detector"), $("th", {}, "Alert"), $("th", {}, "Events")),
-    ...d.alerts.map(a => $("tr", {}, $("td", {}, a.detector), $("td", {}, a.rule.title), $("td", {}, Number(a.event_count).toLocaleString()))));
-  document.getElementById("detail").replaceChildren($("div", {class: "card"},
+  const i = d.incident, x = d.explain;
+  const reload = async () => { await loadList(); await open(id); };
+  const pane = document.getElementById("detail");
+  if (pane.dataset.shown !== id) pane.scrollTop = 0;
+  pane.dataset.shown = id;
+  pane.replaceChildren($("div", {class: "card"},
     $("span", {class: "pill " + i.priority.label}, `${i.priority.label} · score ${i.priority.score}`),
+    i.compromise_indicator ? $("span", {class: "pill critical"}, "compromise") : null,
+    i.corroborated ? $("span", {class: "pill st"}, "corroborated") : null,
     $("h2", {}, i.title),
-    $("p", {class: "muted"}, `${i.incident_id} · ${i.window.start} to ${i.window.end} · techniques ${(i.technique || []).join(", ") || "none"}`),
-    $("div", {class: "actions"}, gen), err,
-    d.ticket ? ticketView(d.ticket) : $("p", {class: "muted"}, "No ticket yet. Write one to get a summary and a response playbook."),
-    $("h3", {}, `Alerts (${d.alerts.length})`), alerts));
+    $("p", {class: "muted"}, `${i.incident_id} · ${when(i.window.start)} → ${when(i.window.end)} · ${i.alert_count} alert(s) · ${num(i.event_count)} event(s)`),
+    priorityPart(i, x), techniquesPart(x), ticketPart(id, d.ticket, d.d3fend_names, reload), alertsPart(x), intelPart(x)));
   await loadList();
 }
 

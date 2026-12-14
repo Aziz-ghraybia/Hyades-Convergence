@@ -762,13 +762,18 @@ entities, counts, up to 3 evidence samples per alert), never whole logs.
 
 ### 18.2 Start it
 ```bash
-python3 -m unittest discover -s tests                         # Ran 134 tests ... OK (some may be skipped)
+python3 -m unittest discover -s tests                         # Ran 139 tests ... OK (some may be skipped)
 docker compose up -d --build analyst
 curl -s localhost:8000/api/health; echo                         # shows the model, or null for templates
 ```
 Open **http://localhost:8000** in your Windows browser (WSL forwards the port).
 
 ### 18.3 Use it
+Each incident shows, top to bottom: why it got its priority (every point of the score), its ATT&CK
+techniques by ID, name and tactic (linked to attack.mitre.org), the ticket, every alert with why it
+fired and its evidence samples, and what the threat-intel providers said about its public IPs and
+domains (run `INTEL_MODE=live` lookups first, 18.4).
+
 1. Pick an incident on the left (ordered by priority).
 2. **Write ticket**: summary, response playbook with NIST phases and D3FEND ids, open questions.
    "Written by llm:groq/..." means the model's text passed the checks; "Written by template" with a
@@ -781,5 +786,87 @@ Tickets are stored in the `tickets` index:
 ```bash
 curl -s 'localhost:9200/tickets/_search?size=5&_source=ticket_id,status,report.generated_by&pretty'
 ```
+### 18.4 Threat intel in the console
+```bash
+docker compose run --rm -e INTEL_MODE=live intel python lookup.py     # the ~11 public attacker IPs, free quotas
+docker compose run --rm detection python incidents.py                 # malicious verdicts raise the priority
+```
+Reload the console: the Threat intel section lists each provider's answer. BOTS v3 dates from 2018, so
+today's reputation of those addresses may be clean or unknown: that says nothing about 2018.
+
 Not in this version (stated as future work): login (JWT), Postgres for tickets, and turning "false
 positive" verdicts into an allowlist for the detectors.
+
+## 19. DNS and DomURLs: does a looked-up domain look malicious? (about 25 min, mostly waiting)
+
+A new source, DNS lookups (BOTS v3 `stream:dns`, replayed by the network sensor), and a new detector,
+DomURLs: the DomURLs_BERT encoder turns each looked-up domain into a vector and a small head trained on
+labelled domains scores it (details and why the encoder is frozen: `docs/MODELS.md`, DomURLs).
+Domains of the organisation (`froth.ly`), internal names and the ~84k known popular and advertising
+domains are not scored.
+
+### 19.1 Tests
+```bash
+cd ~/hyades-convergence/hyades-convergence
+pip install tldextract scikit-learn            # in your .venv; without them 1 test is skipped / the job tests skip
+python3 -m unittest discover -s tests          # expect: Ran 152 tests ... OK
+```
+
+### 19.2 Add DNS to the events file (whole day, like the cloud sources)
+```bash
+cp data/events.ndjson data/events.backup.ndjson
+python3 tools/bots/extract_from_journal.py --start 2018-08-20T09:00:00Z --end 2018-08-20T16:00:00Z \
+    --only dns --merge data/events.ndjson --out data/events.ndjson
+```
+Expect `dns: kept about 22,400 of about 218,400 events after reduction` (one lookup per client, name and
+minute; Stream's statistics rows dropped), `merged: kept ... events of other sources`, and the marker
+`DNS lookups of coinhive.com` above 0.
+
+### 19.3 Rebuild, replay DNS only, check
+```bash
+docker compose up -d --build fluent-bit enrichment
+grep -c 'parsed.dns' fluent-bit/fluent-bit.conf                      # 1 (if 0: wrong folder, see 17)
+docker compose exec -d sim-sensor python /app/replay.py --role dns --speed 60    # about 7 minutes
+sleep 480
+curl -s 'localhost:9200/soc-enriched/_count?q=event.dataset:dns'; echo                                # about 22,400
+curl -s 'localhost:9200/soc-enriched/_count?q=dns.question.registered_domain:coinhive.com'; echo      # above 0
+curl -s 'localhost:9200/soc-enriched-errors/_count'; echo            # 0, or index_not_found: both fine
+```
+
+### 19.4 Train the head (once)
+```bash
+docker compose build domurls                                          # torch CPU + transformers: a few minutes
+docker compose run --rm domurls python domurls_job.py --train
+```
+The first run downloads DomURLs_BERT (about 440 MB) into `./data/hf`, embeds the 8,992 labelled domains
+(a few minutes on a CPU) and prints the held-out AUC, precision / recall / false positive rate at a few
+thresholds, and the chosen threshold (the lowest that keeps false positives at or below 1% of benign
+held-out domains). The head is saved to `./data/domurls/domurls_head.json`. If the run is killed (exit
+code 137, out of memory), add `-e DOMURLS_BATCH=8`.
+
+### 19.5 Score the DNS lookups
+```bash
+docker compose run --rm domurls python domurls_job.py --dry-run --top 30   # look first, writes nothing
+docker compose run --rm domurls python domurls_job.py                     # alerts -> 'alerts'
+docker compose build detection && docker compose run --rm detection python incidents.py
+docker compose run --rm -e INTEL_MODE=live intel python lookup.py         # domains in alerts get looked up too
+docker compose run --rm detection python incidents.py
+docker compose up -d --build analyst
+```
+What to look for: the unknown domains 172.16.197.137 looked up around 15:13-15:17 (`dereksing.top`,
+`kw34h-lithi-owo.tk`, `platinum-casino.ru`) and `acrobatverify.com` (15:05). `coinhive.com` (13:38,
+browser cryptomining) is a well-formed name: a name-only model may score it low, which is what the IOC
+feeds and the threat-intel lookup are for. None of these domains is in the training or known lists.
+In the console, the detector filter has **DomURLs (DNS)**; each alert shows its score, the threshold, the
+names looked up and what they resolved to. Alerts are medium (the name alone is a lead); an IOC match on
+the domain makes them high.
+
+For the report, the same pipeline with a character n-gram model instead of BERT (seconds, no download,
+never writes alerts):
+```bash
+docker compose run --rm domurls python domurls_job.py --train --baseline
+docker compose run --rm domurls python domurls_job.py --baseline --top 30
+```
+Expected (measured on the BOTS v3 day): AUC 0.80, threshold 0.9993, 4 domains above it, 5 alerts
+(`kw34h-lithi-owo.tk`, `acrobatverify.com`, `ageverify.co`, `secureserver.net`). Paste the BERT and the
+baseline outputs: the comparison goes in the report.

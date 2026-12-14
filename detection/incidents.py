@@ -118,6 +118,10 @@ def incident_titles(group):
         elif name == "process_behavior":
             ind = collections.Counter(k for x in group if x["rule"]["name"] == name for k in x.get("indicators", {}))
             parts.append("Suspicious process behavior" + (f" ({', '.join(k for k, _ in ind.most_common(2))})" if ind else ""))
+        elif name == "domurls":
+            doms = uniq(x.get("domain") for x in sorted(group, key=lambda x: -(x.get("scores") or {}).get("domurls", 0))
+                        if x["rule"]["name"] == "domurls")
+            parts.append("Suspicious domains looked up: " + ", ".join(doms[:3]) + (f" (+{len(doms) - 3})" if len(doms) > 3 else ""))
         else:
             parts.append(a["rule"]["title"])
     return parts
@@ -145,9 +149,22 @@ def build_incident(key, group, compromise=False):
     rep = reputation(group)
     tactics = {x for a in group for x in a["rule"].get("tactic", [])}
     breadth = 2 if len(tactics) >= 4 else 1 if len(tactics) == 3 else 0
-    score = (max(WEIGHT.get(a["rule"]["level"], 1) for a in group) + (1 if corroborated else 0)
-             + (1 if crit >= 4 else 0) + (2 if compromise else 0) + (1 if rep["verdict"] == "malicious" else 0)
-             + breadth)
+    top = max(group, key=lambda a: WEIGHT.get(a["rule"]["level"], 1))
+    factors = [{"reason": f"highest alert level: {top['rule']['level']} ({top['rule'].get('title', top['rule']['name'])[:80]})",
+                "points": WEIGHT.get(top["rule"]["level"], 1)}]
+    if corroborated:
+        factors.append({"reason": f"corroborated by independent detectors ({', '.join(sorted(independent_rules(group)))})", "points": 1})
+    if crit >= 4:
+        factors.append({"reason": f"asset criticality {crit} (inventory)", "points": 1})
+    if account_used:
+        factors.append({"reason": "the suspicious source used the account successfully", "points": 2})
+    elif compromise:
+        factors.append({"reason": "a successful login from the same source followed", "points": 2})
+    if rep["verdict"] == "malicious":
+        factors.append({"reason": "threat intel: " + "; ".join(rep.get("reasons", [])[:3]), "points": 1})
+    if breadth:
+        factors.append({"reason": f"{len(tactics)} ATT&CK tactics ({', '.join(sorted(tactics))})", "points": breadth})
+    score = sum(f["points"] for f in factors)
     start, end = group[0]["window"]["start"], max((a["window"]["end"] for a in group), key=t)
     titles = incident_titles(group)
     ents = [a["entity"] for a in group]
@@ -157,7 +174,7 @@ def build_incident(key, group, compromise=False):
         "@timestamp": start, "status": "new",
         "title": " + ".join(titles) + (" (account used successfully)" if account_used else " (with successful login afterwards)"
                                        if compromise else "") + f" - {key.split(':', 1)[1]}",
-        "priority": {"score": score, "label": label(score)},
+        "priority": {"score": score, "label": label(score), "factors": factors},
         "compromise_indicator": compromise,
         "corroborated": corroborated, "rules": rules,
         "reputation": rep,
