@@ -143,7 +143,31 @@ services:
     volumes:
       - ./detection/rules:/app/rules:ro
       - ./detection/sigmahq:/app/sigmahq:ro
+      - ./enrichment/data/assets.csv:/app/assets.csv:ro
+      - ./data/kitsune:/app/state          # Kitsune: saved model and outbox (kitsune_job.py)
     restart: "no"
+    networks:
+      - soc-net
+
+  # Analyst console (Part 4): incidents -> tickets with a summary and a response playbook.
+  # http://localhost:8000. The language model is optional (.env: LLM_PROVIDER, LLM_MODEL, provider key);
+  # without one, tickets use the template report.
+  analyst:
+    build: ./analyst
+    container_name: analyst
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
     networks:
       - soc-net
 

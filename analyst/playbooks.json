@@ -1,0 +1,91 @@
+{
+  "_about": "Response playbooks per ATT&CK technique (parent id; sub-techniques use their parent). Phases follow NIST SP 800-61 (analysis, containment, eradication, recovery). D3FEND ids from https://d3fend.mitre.org/. Placeholders: {host} {user} {source_ip} {users}. Guidance for a human analyst, not automated actions.",
+  "_default": {
+    "name": "Unmapped technique",
+    "steps": [
+      {"phase": "analysis", "text": "Review the evidence events of this incident and confirm whether the activity is expected for {host}{source_ip}.", "d3fend": []},
+      {"phase": "containment", "text": "If not expected, isolate the affected system or block the source until the activity is understood.", "d3fend": ["D3-NI"]}
+    ]
+  },
+  "T1003": {"name": "OS Credential Dumping", "steps": [
+    {"phase": "containment", "text": "Isolate {host} from the network.", "d3fend": ["D3-NI"]},
+    {"phase": "eradication", "text": "Assume every credential used on {host} is exposed: revoke and reissue them, starting with administrator and service accounts.", "d3fend": ["D3-CR", "D3-CRO"]}
+  ]},
+  "T1018": {"name": "Remote System Discovery", "steps": [
+    {"phase": "analysis", "text": "Identify which systems {host}{source_ip} probed and whether any of them answered or were contacted afterwards.", "d3fend": []},
+    {"phase": "containment", "text": "Block or isolate {host}{source_ip} at the network level while it is scanning.", "d3fend": ["D3-NI", "D3-ITF"]}
+  ]},
+  "T1027": {"name": "Obfuscated Files or Information", "steps": [
+    {"phase": "analysis", "text": "Decode the obfuscated command or file (the enrichment already decodes encoded PowerShell) and extract its indicators.", "d3fend": ["D3-FA"]},
+    {"phase": "containment", "text": "Block the extracted indicators (domains, IPs) at the egress.", "d3fend": ["D3-OTF"]}
+  ]},
+  "T1033": {"name": "System Owner/User Discovery", "steps": [
+    {"phase": "analysis", "text": "Treat discovery commands (whoami, net user) on {host} as a sign of hands-on-keyboard activity: check which process launched them.", "d3fend": []}
+  ]},
+  "T1036": {"name": "Masquerading", "steps": [
+    {"phase": "analysis", "text": "Compare the file name, path and hash of the suspicious executable on {host} with the genuine system binary.", "d3fend": ["D3-FA", "D3-FHRA"]},
+    {"phase": "eradication", "text": "Terminate the process and block the executable by hash.", "d3fend": ["D3-PT", "D3-EDL"]}
+  ]},
+  "T1047": {"name": "Windows Management Instrumentation", "steps": [
+    {"phase": "analysis", "text": "List the WMI-launched processes on {host} and their parents.", "d3fend": []},
+    {"phase": "containment", "text": "Terminate malicious WMI-spawned processes.", "d3fend": ["D3-PT"]}
+  ]},
+  "T1053": {"name": "Scheduled Task/Job", "steps": [
+    {"phase": "analysis", "text": "List the scheduled tasks on {host} created during the incident window, with their command and run-as account.", "d3fend": ["D3-SJA"]},
+    {"phase": "eradication", "text": "Delete the malicious scheduled tasks and terminate the processes they started.", "d3fend": ["D3-PT"]}
+  ]},
+  "T1059": {"name": "Command and Scripting Interpreter", "steps": [
+    {"phase": "containment", "text": "Isolate {host} and terminate the malicious interpreter processes (e.g. encoded PowerShell).", "d3fend": ["D3-NI", "D3-PT"]},
+    {"phase": "eradication", "text": "Block the command-and-control addresses found in the decoded commands.", "d3fend": ["D3-OTF"]},
+    {"phase": "recovery", "text": "Restrict script execution on {host} (constrained language mode, application allowlisting).", "d3fend": ["D3-EAL"]}
+  ]},
+  "T1078": {"name": "Valid Accounts", "steps": [
+    {"phase": "containment", "text": "Terminate the active sessions of {users} and lock the accounts until the owner is verified.", "d3fend": ["D3-ST", "D3-AL"]},
+    {"phase": "eradication", "text": "Revoke and reset the credentials of {users}; check for attacker-created rules, tokens or keys (mail forwarding rules, access keys).", "d3fend": ["D3-CR"]},
+    {"phase": "recovery", "text": "Enforce multi-factor authentication for {users}.", "d3fend": ["D3-MFA"]},
+    {"phase": "containment", "text": "Block sign-ins from {source_ip}.", "d3fend": ["D3-ITF"]}
+  ]},
+  "T1098": {"name": "Account Manipulation", "steps": [
+    {"phase": "analysis", "text": "Review group membership and permission changes made on {host} during the incident window.", "d3fend": ["D3-UAP"]},
+    {"phase": "eradication", "text": "Revert the unauthorised changes (remove the account from privileged groups).", "d3fend": ["D3-UAP"]}
+  ]},
+  "T1110": {"name": "Brute Force", "steps": [
+    {"phase": "containment", "text": "Block {source_ip} at the perimeter.", "d3fend": ["D3-ITF"]},
+    {"phase": "analysis", "text": "Check whether any login from {source_ip} succeeded; if so, treat the account as compromised.", "d3fend": []},
+    {"phase": "recovery", "text": "Lock out repeated failures and enforce strong passwords; change any default passwords on targeted devices.", "d3fend": ["D3-AL", "D3-SPP", "D3-CDP"]}
+  ]},
+  "T1134": {"name": "Access Token Manipulation", "steps": [
+    {"phase": "containment", "text": "Terminate processes running with manipulated tokens on {host}.", "d3fend": ["D3-PT"]},
+    {"phase": "eradication", "text": "Reset the credentials of the accounts whose tokens were abused.", "d3fend": ["D3-CR"]}
+  ]},
+  "T1136": {"name": "Create Account", "steps": [
+    {"phase": "containment", "text": "Disable the newly created account on {host}.", "d3fend": ["D3-AL"]},
+    {"phase": "eradication", "text": "Delete the account after collecting evidence, and remove it from every group it was added to.", "d3fend": ["D3-UAP"]}
+  ]},
+  "T1140": {"name": "Deobfuscate/Decode Files or Information", "steps": [
+    {"phase": "analysis", "text": "Recover the decoded payload from {host} and analyse it for further indicators.", "d3fend": ["D3-FA"]}
+  ]},
+  "T1204": {"name": "User Execution", "steps": [
+    {"phase": "analysis", "text": "Find how the file or link reached the user on {host} (mail, shared link, download) and who else received it.", "d3fend": ["D3-EF"]},
+    {"phase": "containment", "text": "Remove the malicious file or shared link and block its hash.", "d3fend": ["D3-EDL"]}
+  ]},
+  "T1218": {"name": "System Binary Proxy Execution", "steps": [
+    {"phase": "analysis", "text": "Check what the system binary (e.g. regsvr32) loaded on {host} and where that file came from.", "d3fend": ["D3-FA"]},
+    {"phase": "recovery", "text": "Restrict the proxy binary with application control.", "d3fend": ["D3-EAL"]}
+  ]},
+  "T1548": {"name": "Abuse Elevation Control Mechanism", "steps": [
+    {"phase": "containment", "text": "Terminate the elevated processes started through the bypass on {host}.", "d3fend": ["D3-PT"]},
+    {"phase": "recovery", "text": "Remove local administrator rights from standard users and set UAC to always notify.", "d3fend": ["D3-UAP"]}
+  ]},
+  "T1562": {"name": "Impair Defenses", "steps": [
+    {"phase": "recovery", "text": "Re-enable the disabled protection on {host} (e.g. Windows Firewall) and verify it stays enabled.", "d3fend": ["D3-ITF"]},
+    {"phase": "analysis", "text": "Assume activity after the protection was disabled went unrecorded: widen the investigation window.", "d3fend": []}
+  ]},
+  "T1564": {"name": "Hide Artifacts", "steps": [
+    {"phase": "analysis", "text": "Search {host} for hidden accounts, files and windows created during the incident.", "d3fend": []}
+  ]},
+  "T1580": {"name": "Cloud Infrastructure Discovery", "steps": [
+    {"phase": "containment", "text": "Deactivate the access key used by {users} and block {source_ip}.", "d3fend": ["D3-CR", "D3-ITF"]},
+    {"phase": "eradication", "text": "Rotate all keys of {users}, review resources created during the incident (instances, users, keys) and remove the attacker's.", "d3fend": ["D3-CRO"]}
+  ]}
+}

@@ -1,5 +1,5 @@
 """Network sensor detector (detection/kitsune_job.py, kitsune_scorer.py)."""
-import contextlib, io, os, random, sys, unittest
+import contextlib, io, json, os, random, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "detection")]
 try:
@@ -29,33 +29,62 @@ class Mapping(unittest.TestCase):
         self.assertEqual(S.source_of(pkt(0, 1.0, "10.0.0.1", "10.0.0.2")), "10.0.0.1")
 
 @unittest.skipIf(S is None, "numpy / scipy not installed")
-class Windows(unittest.TestCase):
-    def feed(self, flags):
-        w = J.Windows(); closed = []
+class Gate(unittest.TestCase):
+    def feed(self, flags, crit=None):
+        sent = []
+        g = J.Gate(sent.append, crit); closed = []
         for i, (src, anomalous) in enumerate(flags):
-            closed += w.add(pkt(i, 1000.0 + i, src, "10.0.0.2"), 1.0 if anomalous else 0.1, anomalous, 0.5)
-        closed += w.add(pkt(len(flags), 1000.0 + J.WINDOW + 1, "10.0.0.3", "10.0.0.2"), 0.1, False, 0.5)  # next window
-        return closed
+            closed += g.add(pkt(i, 1000.0 + i, src, "10.0.0.2"), 1.0 if anomalous else 0.1, anomalous, 0.5)
+        closed += g.add(pkt(len(flags), 1000.0 + J.WINDOW + 1, "10.0.0.3", "10.0.0.2"), 0.1, False, 0.5)  # next window
+        return closed, sent
     def test_device_that_changed_behaviour_alerts(self):
-        closed = self.feed([("10.0.0.110", True)] * 60 + [("10.0.0.115", i < 5) for i in range(100)])
+        closed, sent = self.feed([("10.0.0.110", True)] * 60 + [("10.0.0.115", i < 5) for i in range(100)], {"10.0.0.110": 4})
         alerts = [a for a in (J.alert_for(k, st) for k, st in closed) if a]
         self.assertEqual([a["entity"]["source_ip"] for a in alerts], ["10.0.0.110"])
         a = alerts[0]
         self.assertEqual(validate(a), [])
-        self.assertEqual((a["event_count"], a["anomalous_packets"], a["rule"]["level"]), (60, 60, "high"))
+        self.assertEqual((a["event_count"], a["anomalous_packets"], a["rule"]["level"], a["max_criticality"]), (60, 60, "high", 4))
+        # evidence = forwarded packets, by the same event ids that enrichment will index
+        fwd = {e["event_id"] for e in sent if e["sourcetype"] == "network_packets"}
+        self.assertTrue(set(a["evidence"]["event_ids"]) <= fwd)
+    def test_only_anomalous_packets_go_on_plus_one_summary_per_device(self):
+        closed, sent = self.feed([("10.0.0.110", True)] * 60 + [("10.0.0.115", i < 5) for i in range(100)])
+        kinds = [e["sourcetype"] for e in sent]
+        self.assertEqual(kinds.count("network_packets"), 65)           # 60 + 5 anomalous, 95 normal stayed
+        self.assertEqual(kinds.count("network_summary"), 2)
+        summ = [json.loads(e["raw"]) for e in sent if e["sourcetype"] == "network_summary"]
+        self.assertEqual({(x["device"], x["packets"], x["anomalous"]) for x in summ}, {("10.0.0.110", 60, 60), ("10.0.0.115", 100, 5)})
+        env = sent[0]
+        self.assertEqual(set(env), {"event_id", "sourcetype", "host", "source_ip", "event_time", "raw"})
+        self.assertEqual(len(env["event_id"]), 24)
     def test_few_odd_packets_or_small_share_do_not_alert(self):
-        closed = self.feed([("10.0.0.7", True)] * 40 + [("10.0.0.8", i < 60) for i in range(1000)])
+        closed, _ = self.feed([("10.0.0.7", True)] * 40 + [("10.0.0.8", i < 60) for i in range(1000)])
         self.assertEqual([a for a in (J.alert_for(k, st) for k, st in closed) if a], [])
-    def test_evidence_is_a_capped_sample_but_count_is_full(self):
-        closed = self.feed([("10.0.0.110", True)] * 250)
+    def test_budget_caps_forwarding_but_not_counts(self):
+        closed, sent = self.feed([("10.0.0.110", True)] * (J.FORWARD_BUDGET + 300))
         a = J.alert_for(*closed[0])
-        self.assertEqual((a["event_count"], len(a["evidence"]["event_ids"])), (250, 100))
-        self.assertEqual(a["evidence"]["event_ids"][-1], "test:249")        # window ends at the last anomalous packet
-        self.assertTrue(a["window"]["end"].startswith("1970-01-01T00:20:49"))
+        fwd = [e for e in sent if e["sourcetype"] == "network_packets"]
+        self.assertEqual(len(fwd), J.FORWARD_BUDGET + 1)                # budget + the window's last packet
+        self.assertEqual((a["event_count"], len(a["evidence"]["event_ids"])), (J.FORWARD_BUDGET + 300, 100))
+        self.assertEqual(a["evidence"]["event_ids"][-1], fwd[-1]["event_id"])   # window ends at the last packet
+        self.assertTrue(a["window"]["end"].startswith("1970-01-01T00:29:59"))
+        self.assertEqual(json.loads([e for e in sent if e["sourcetype"] == "network_summary"][0]["raw"])["forwarded"],
+                         J.FORWARD_BUDGET + 1)
         self.assertEqual(validate(a), [])
 
 @unittest.skipIf(S is None, "numpy / scipy not installed")
 class EndToEnd(unittest.TestCase):
+    def stream(self):
+        rnd = random.Random(1); packets = []; t = 1000.0
+        for i in range(1500):
+            t += 0.5; src = f"10.0.0.{rnd.randint(1, 4)}"
+            packets.append(pkt(i, t, src, f"10.0.1.{rnd.randint(1, 3)}", dport=rnd.choice([443, 53, 80]),
+                               mac="aa:aa:aa:aa:aa:0" + src[-1], length=rnd.randint(60, 120)))
+        for i in range(1500, 1800):
+            t += 0.01
+            packets.append(pkt(i, t, "10.0.0.9", f"10.0.2.{i % 250}", arp=True, mac="aa:aa:aa:aa:aa:09"))
+        return packets
+
     def test_scan_after_normal_traffic_is_detected(self):
         rnd = random.Random(1); packets = []; t = 1000.0
         for i in range(1500):                      # normal: a few devices talking to a few servers
@@ -67,12 +96,42 @@ class EndToEnd(unittest.TestCase):
             packets.append(pkt(i, t, "10.0.0.9", f"10.0.2.{i % 250}", arp=True, mac="aa:aa:aa:aa:aa:09"))
         small = lambda: S.PacketScorer(fm_grace=100, ad_grace=900, calibration=400, percentile=99.0)
         with contextlib.redirect_stdout(io.StringIO()):          # KitNET prints its training phases
-            alerts, n, th = J.run(packets, scorer=small)
+            alerts, n, th, stats = J.run(packets, scorer=small)
         self.assertEqual(n, 1800)
         self.assertTrue(th["test"] > 0)
         self.assertEqual([a["entity"]["source_ip"] for a in alerts], ["10.0.0.9"])
         self.assertIn("arp-request", alerts[0]["protocols"])
         self.assertIn("T1018", alerts[0]["rule"]["technique"])
+        self.assertLess(stats["network_packets"], 400)                  # the 1,500 normal packets stayed
+        # the sensor runs twice: the topic holds the capture twice; the second copy must change nothing
+        with contextlib.redirect_stdout(io.StringIO()):
+            alerts2, n2, _, stats2 = J.run(packets + packets, scorer=small)
+        self.assertEqual((n2, stats2["duplicate_skipped"]), (1800, 1800))
+        self.assertEqual([a["alert_id"] for a in alerts2], [a["alert_id"] for a in alerts])
+
+    def test_saved_model_detects_without_training(self):
+        packets = self.stream()
+        small = lambda: S.PacketScorer(fm_grace=100, ad_grace=900, calibration=400, percentile=99.0)
+        with contextlib.redirect_stdout(io.StringIO()):
+            alerts, _, th, _, scorers = J.run(packets, scorer=small, return_scorers=True)
+        path = os.path.join(tempfile.mkdtemp(), "kitsune_test.pkl")
+        scorers["test"].save(path)
+        loaded = S.PacketScorer.load(path)
+        self.assertEqual((loaded.phase, loaded.threshold, loaded.warmup), ("warm-up", th["test"], 1400))
+        with contextlib.redirect_stdout(io.StringIO()):
+            alerts2, n2, th2, _ = J.run(packets, scorer_for=lambda cap: S.PacketScorer.load(path))
+        self.assertEqual(th2["test"], th["test"])
+        self.assertEqual([a["alert_id"] for a in alerts2], [a["alert_id"] for a in alerts])   # same result, no training
+
+    def test_resend_sends_the_outbox_again(self):
+        d = tempfile.mkdtemp(); box = os.path.join(d, "outbox.jsonl")
+        env = {"event_id": "e" * 24, "sourcetype": "network_packets", "raw": "{}"}
+        with open(box, "w") as f:
+            f.write(json.dumps({"kind": "event", "envelope": env}) + "\n")
+            f.write(json.dumps({"kind": "alert", "alert": {"alert_id": "ALR-1"}}) + "\n")
+        sent, written = [], []
+        self.assertEqual(J.resend(box, sent.append, written.extend), (1, 1))
+        self.assertEqual((sent, [a["alert_id"] for a in written]), ([env], ["ALR-1"]))
 
 if __name__ == "__main__":
     unittest.main()

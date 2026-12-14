@@ -13,7 +13,7 @@ what was found when those results were checked, and what is now running on real 
 | UEBA (z-score) | F1 0.80 (synthetic) | Same synthetic-data issue; on BOTS the Windows logons hold almost no people | **Rebuilt as identity analytics on real BOTS cloud and VPN sign-ins: 7 of 8 attacker sources alerted, 2 of 53 others** (below). `detection/ueba.py`, in the pipeline |
 | DeepLog | F1 0.43 (HDFS) | **Retrained on real BOTS Windows hosts: 5,168 of 5,176 detections are "key never seen", which a plain novelty rule matches with less noise** | Evaluated, **not deployed** (below). Tools in `tools/models/` |
 | DomURLs_BERT | F1 0.96 (62 malicious test URLs) | Plausible, small test | Weak fit: Apache gives paths, not domains; decoded C2 URLs from Sysmon are a better input |
-| Kitsune | "ready with caveat" | **Labels were wrong, not the model**: packets 70,000-100,000 marked attack are normal traffic | **Re-run on the full capture with per-packet labels: ROC AUC 0.99, 0.19% false alarms before the infection, first alert 137 packets after it** (below). **In the pipeline as a network sensor** (second scenario: IoT network) |
+| Kitsune | "ready with caveat" | **Labels were wrong, not the model**: packets 70,000-100,000 marked attack are normal traffic | **Re-run on the full capture with per-packet labels: ROC AUC 0.99, 0.19% false alarms before the infection, first alert 137 packets after it** (below). **In the pipeline as the network gatekeeper**: forwards 0.17% of packets, alerts only on the infected camera |
 | EMBER (ELF) | F1 0.97 | Sound: official model, official test set, ROC AUC 0.995 on 3,000 files; threshold picked on the same sample | Standalone (no files in the pipeline); report AUC and the fixed 0.5 threshold (below) |
 
 ### Why the synthetic results cannot be quoted
@@ -58,15 +58,25 @@ the camera's ordinary traffic stays benign).
   during the ARP flood the other devices' packets also look unusual, because Kitsune's statistics are
   per host and channel and the network as a whole changes. Precision is high partly because 86% of
   the test set is attack; the AUC and the pre-infection false alarms do not depend on that.
-- **In the pipeline as a network sensor** (RUNBOOK section 17): `sim-sensor` streams the packet records to
-  Kafka topic `packets`; `detection/kitsune_job.py` scores them live with the authors' code (vendored,
-  unchanged: `detection/kitsune/`; scores identical to this evaluation on every packet checked).
-  Anomalous packets are grouped per sending device and 30 minutes; a device alerts when at least 50
-  of its packets, and at least 10% of its traffic, are anomalous. On the capture: **2 alerts, both for the
-  infected camera 192.168.2.110** (99% and 100% of its packets: ARP scan, Telnet scan), no other device
-  (the most any other device reached was 5%). Missed: the machine that infected the camera (192.168.2.107,
-  19 anomalous Telnet packets). One incident, medium (single detector, no asset criticality), 566,130
-  events; evidence: 100 sample packets per alert in `packet-anomalies`. About 250 MB of RAM, 25-35 min.
+- **In the pipeline as the network gatekeeper** (RUNBOOK section 17): `sim-sensor` streams every
+  packet record to Kafka topic `packets`; `detection/kitsune_job.py` scores them live with the authors'
+  code (vendored, unchanged: `detection/kitsune/`; scores identical to this evaluation on every packet
+  checked) and decides what goes on. Normal packets stay at the sensor; anomalous packets (up to 500
+  per device and 30 minutes) and one summary per device every 30 minutes go into `raw-logs` and through
+  the whole pipeline (Fluent Bit, enrichment, `soc-enriched`). On the capture: **764,137 packets in,
+  1,433 events forwarded (1,334 anomalous packets, 99 summaries): a 99.83% reduction** before the
+  expensive stages. Every odd packet of the other devices is forwarded and searchable (e.g. all 19 Telnet
+  packets of the infecting machine 192.168.2.107).
+- Device verdict: a device alerts when at least 50 of its packets, and at least 10% of its traffic, are
+  anomalous in a window. **2 alerts, both for the infected camera 192.168.2.110** (99% and 100% of its
+  packets: ARP scan, Telnet scan), no other device (the most any other reached was 5%). Missed as an
+  alert: the infecting machine (19 anomalous packets: forwarded, but below the alert rule). One incident,
+  medium (single detector, no asset criticality), 566,130 events; its evidence is enriched events in
+  `soc-enriched`. About 250 MB of RAM, 25-35 min.
+- Saved state (`data/kitsune/`): the trained model and threshold (`--save-model`, reused with `--model`;
+  a loaded model watches as many packets as it was trained and calibrated on before flagging, because
+  its traffic statistics start empty; then its alerts are identical), and an outbox of what was forwarded
+  and alerted (`--resend`, seconds).
 
 Reproduce (about 18 minutes per run):
 ```bash

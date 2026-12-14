@@ -50,9 +50,11 @@ soc-enriched ──> detection/engine.py (Sigma)    ──> OpenSearch alerts
 soc-enriched ──> detection/process_model.py     ──> OpenSearch alerts   (Sysmon process behavior)
 soc-enriched ──> detection/sigmahq_job.py       ──> OpenSearch alerts   (1,296 curated SigmaHQ rules on Sysmon)
 soc-enriched ──> detection/ueba.py              ──> OpenSearch alerts   (identity: Azure AD, O365, CloudTrail, VPN, SSH)
-sim-sensor   ──> Kafka packets ──> detection/kitsune_job.py ──> alerts  (Kitsune neural network on live packets)
+sim-sensor   ──> Kafka packets ──> detection/kitsune_job.py ──┬──> alerts            (Kitsune: device verdicts)
+                                  (normal packets stay here)   └──> Kafka raw-logs     (anomalous packets + summaries -> Fluent Bit -> enrichment)
 alerts       ──> intel/lookup.py (reputation)   ──> alerts.intel        (public IPs/domains only)
 alerts       ──> detection/incidents.py (rules) ──> OpenSearch incidents
+incidents    ──> analyst/ (FastAPI, LangChain)  ──> OpenSearch tickets   (summary + NIST/D3FEND playbook; console on :8000)
 
 public feeds ──> intel/sync_feeds.py (on demand / daily) ──> enrichment/data/feeds/ ──> enrichment
 ```

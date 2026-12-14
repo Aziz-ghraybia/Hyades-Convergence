@@ -678,21 +678,47 @@ docker compose build detection
 docker compose exec sim-sensor python /app/replay_packets.py --file /data/kitsune/mirai.tsv --capture mirai
 docker compose exec redpanda rpk topic describe packets -p    # HIGH-WATERMARK 764137
 ```
+Send the capture **once**. If the high watermark is higher (1528274 = sent twice), the job skips the
+repeated packets and prints a `WARNING`, but clean the topic anyway:
+```bash
+docker compose exec redpanda rpk topic delete packets
+docker compose exec redpanda rpk topic create packets
+docker compose exec sim-sensor python /app/replay_packets.py --file /data/kitsune/mirai.tsv --capture mirai
+```
+If a run already wrote wrong results (alerts for many devices at 05:46 and 06:16), remove them before
+running 17.4 again:
+```bash
+curl -s -X POST 'localhost:9200/alerts/_delete_by_query?q=detector:%22model:kitsune%22'; echo
+for i in soc-enriched soc-events; do
+  curl -s -X POST "localhost:9200/$i/_delete_by_query" -H 'Content-Type: application/json' \
+    -d '{"query":{"terms":{"sourcetype.keyword":["network_packets","network_summary"]}}}' >/dev/null
+done
+curl -s -X POST 'localhost:9200/soc-enriched/_delete_by_query?q=event.dataset:network_packets%20OR%20event.dataset:network_summary'; echo
+```
 
 ### 17.4 Kitsune scores them and opens the gate (25-35 min)
 ```bash
-docker compose run --rm detection python kitsune_job.py
+docker compose run --rm detection python kitsune_job.py --save-model
 ```
 It prints progress every 50,000 packets (`train` until 55,000, then `detect`), then:
 ```
   high    2018-10-25T06:54:04 Anomalous network behaviour from 192.168.2.110: 99% of its packets (arp-request 180966, tcp/23 2999, icmp 898)
   high    2018-10-25T07:16:23 Anomalous network behaviour from 192.168.2.110: 100% of its packets (arp-request 370338, tcp/23 6124, icmp 1710)
-764137 packets scored in ...s
+model saved: /app/state/kitsune_mirai.pkl
+764137 packets scored in ...s; thresholds {'mirai': 0.3976...}
 gate: 762803 packets stayed at the sensor, 1334 anomalous packets and 99 device summaries forwarded (99.83% reduction)
-2 alert(s) -> 'alerts'; forwarded events -> 'raw-logs' -> soc-enriched
+2 alert(s) -> 'alerts'; forwarded events -> 'raw-logs' -> soc-enriched; outbox /app/state/kitsune_outbox.jsonl
 ```
-(Times are the capture's: 25 October 2018.) Running it again re-scores everything and overwrites the
-same events and alerts.
+(Times are the capture's: 25 October 2018.) Two files land in `data/kitsune/`:
+- `kitsune_mirai.pkl`, the trained model and its threshold.
+- `kitsune_outbox.jsonl`, everything this run forwarded and alerted.
+
+**Never wait 30 minutes again for the same result:**
+- Something downstream lost the events (Fluent Bit or enrichment not rebuilt, OpenSearch wiped):
+  `docker compose run --rm detection python kitsune_job.py --resend` sends the outbox again, in seconds.
+- New packets, same network: `... kitsune_job.py --model` uses the saved model instead of training. It
+  still scores every packet (that is most of the time); it watches the first 100,000 without flagging,
+  so its traffic statistics fill up first, and on this capture it gives exactly the same alerts.
 
 ### 17.5 The forwarded events went through the whole pipeline
 ```bash
@@ -713,3 +739,47 @@ Expect **16 incidents**: your 15, plus `Anomalous network behaviour from 192.168
 asset criticality for the IoT network, does not reach high: the same rule as for BSTOLL-L. To give the
 camera a criticality, add a line to `enrichment/data/assets.csv` (e.g. `ipcam-02,192.168.2.110,iot-camera,4,facilities,`)
 and run 17.4 again.
+
+## 18. Analyst console: tickets with a summary and a response playbook (10 min)
+
+Incidents become tickets: a summary and a response playbook (ATT&CK technique -> NIST SP 800-61
+phases and MITRE D3FEND techniques, personalised with the incident's hosts, users and IPs), plus the
+analyst's status and notes. One language-model call per ticket through LangChain; without a model the
+ticket is written from a template, so the console always works.
+
+### 18.1 Optional: a language model
+In `.env` (see `.env.example`), for example with Groq's free tier:
+```
+LLM_PROVIDER=groq
+LLM_MODEL=llama-3.3-70b-versatile
+GROQ_API_KEY=<your key>
+```
+Others: `openai` + `OPENAI_API_KEY`, `google_genai` + `GOOGLE_API_KEY`, `anthropic` + `ANTHROPIC_API_KEY`.
+Model names change often: take a current one from your provider's model list (a small, fast model is
+enough: the reasoning is already done, the model only writes). If the name is wrong, the ticket's
+"Checks" line shows the provider's error and the template is used. The model only receives the incident JSON (alerts,
+entities, counts, up to 3 evidence samples per alert), never whole logs.
+
+### 18.2 Start it
+```bash
+python3 -m unittest discover -s tests                         # Ran 134 tests ... OK (some may be skipped)
+docker compose up -d --build analyst
+curl -s localhost:8000/api/health; echo                         # shows the model, or null for templates
+```
+Open **http://localhost:8000** in your Windows browser (WSL forwards the port).
+
+### 18.3 Use it
+1. Pick an incident on the left (ordered by priority).
+2. **Write ticket**: summary, response playbook with NIST phases and D3FEND ids, open questions.
+   "Written by llm:groq/..." means the model's text passed the checks; "Written by template" with a
+   "Checks" line means the model's answer was rejected (an invented IP address, unreadable output, a
+   network error) and the template was used instead.
+3. Set the status (new, in progress, closed, false positive), add a note, **Save**. Regenerating a
+   ticket keeps its status and notes.
+
+Tickets are stored in the `tickets` index:
+```bash
+curl -s 'localhost:9200/tickets/_search?size=5&_source=ticket_id,status,report.generated_by&pretty'
+```
+Not in this version (stated as future work): login (JWT), Postgres for tickets, and turning "false
+positive" verdicts into an allowlist for the detectors.

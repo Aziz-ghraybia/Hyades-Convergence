@@ -1,14 +1,35 @@
 # Changes
 
-## Network sensor: Kitsune in the pipeline (2026-12-14)
+## Kitsune: saved model, outbox, duplicate packets (2026-12-14)
+- `kitsune_job.py --save-model` keeps the trained model + threshold (`data/kitsune/kitsune_mirai.pkl`);
+  `--model` reuses it (warm-up before flagging, then identical alerts); every run writes an outbox,
+  `--resend` sends it again in seconds when something downstream lost it.
+- Packets already seen (sensor run twice) are skipped with a warning instead of corrupting the run.
+
+## Analyst console, Part 4 minimum (2026-12-14)
+- `analyst/`: FastAPI service + one-page console (http://localhost:8000): incidents by priority ->
+  ticket with a summary and a response playbook -> analyst status (new, in progress, closed, false
+  positive) and notes. Tickets in the `tickets` index; regenerating keeps status and notes.
+- Playbooks: `analyst/playbooks.json`, ATT&CK technique -> steps by NIST SP 800-61 phase with MITRE
+  D3FEND ids (checked against d3fend.mitre.org), placeholders filled from the incident.
+- One language-model call per ticket through LangChain (provider from `.env`: Groq, OpenAI, Google,
+  Anthropic, or local Ollama). Output checked: unknown D3FEND ids dropped; an invented IP address or
+  unreadable output -> template ticket. No model configured -> template ticket.
+- Not yet: JWT login, Postgres, false-positive allowlist. 134 tests. RUNBOOK section 18.
+
+## Network sensor: Kitsune as the gatekeeper (2026-12-14)
 - `sim-sensor` (10.0.0.16) streams packet records to Kafka topic `packets` (`replay/replay_packets.py`).
 - `detection/kitsune_job.py` + `kitsune_scorer.py`: Kitsune scores every packet live (trains on the first
-  55,000, threshold from the next 45,000), alerts per device and 30 minutes; evidence samples in
-  `packet-anomalies`. Kitsune core vendored unchanged (`detection/kitsune/`, MIT). On the Mirai capture:
-  2 alerts, both on the infected camera, none on other devices; one incident, 566,130 events.
+  55,000, threshold from the next 45,000) and decides what goes on: normal packets stay at the sensor;
+  anomalous packets (up to 500 per device and 30 minutes) and per-device summaries go to `raw-logs` as
+  `network_packets` / `network_summary` and through Fluent Bit and enrichment like every log. Alerts per
+  device and 30 minutes, evidence = enriched events. Kitsune core vendored unchanged (`detection/kitsune/`, MIT).
+  Mirai capture: 764,137 packets -> 1,433 events forwarded (99.83% reduction), 2 alerts (the infected
+  camera only), one incident, 566,130 events.
+- Enrichment: mappers for `network_packets` and `network_summary`; Fluent Bit routes both.
 - Alert schema: `make_alert(event_count=...)` when evidence is a sample. Incidents count events beyond
   the stored evidence (the web_admin UEBA incident now shows 637 events, not 100).
-- Detection image: numpy, scipy, kafka-python. 122 tests. RUNBOOK section 17.
+- Detection image: numpy, scipy, kafka-python; reads `enrichment/data/assets.csv`. 125 tests. RUNBOOK section 17.
 
 ## Kitsune and EMBER benchmarks reviewed (2026-12-14)
 - Kitsune: the "near random" result came from wrong labels. Packets 70,000-100,000 of the Mirai

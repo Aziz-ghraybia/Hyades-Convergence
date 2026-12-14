@@ -9,7 +9,7 @@ Kitsune learns as it goes:
   then                             score every packet; above the threshold = anomalous
 The core is vendored, unchanged (detection/kitsune/README.md).
 """
-import os, sys
+import os, pickle, sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "kitsune"))
@@ -69,8 +69,12 @@ class PacketScorer:
         self._calib = []
         self.threshold = None
 
+    warmup = 0
+
     @property
     def phase(self):
+        if self.seen < self.warmup:
+            return "warm-up"
         return "train" if self.seen <= self.train_end else "calibrate" if self.threshold is None else "detect"
 
     def score(self, p):
@@ -78,7 +82,7 @@ class PacketScorer:
         x = self.nstat.updateGetStats(*stats_args(p))
         rmse = float(self.net.process(x))
         self.seen += 1
-        if self.seen <= self.train_end:
+        if self.seen <= self.train_end or self.seen <= self.warmup:
             return rmse, False
         if self.threshold is None:
             if rmse > 0:
@@ -88,3 +92,30 @@ class PacketScorer:
                 self._calib = []
             return rmse, False
         return rmse, rmse >= self.threshold
+
+    # ---- export / import: train once, then detect from the first packet with the same model and threshold
+    def save(self, path):
+        """Trained ensemble + threshold (not the traffic statistics: those restart with each run)."""
+        if self.threshold is None:
+            raise ValueError("not trained and calibrated yet")
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path + ".tmp", "wb") as f:
+            pickle.dump({"net": self.net, "threshold": self.threshold, "percentile": self.percentile,
+                         "trained_packets": self.train_end, "calibration_end": self.calib_end}, f)
+        os.replace(path + ".tmp", path)
+
+    @classmethod
+    def load(cls, path):
+        """A scorer in detect mode from packet one. Only load files this job wrote (pickle runs code)."""
+        with open(path, "rb") as f:
+            m = pickle.load(f)
+        sc = cls.__new__(cls)
+        sc.nstat = ns.netStat(np.nan, 100000000000, 100000000000)
+        sc.net, sc.threshold, sc.percentile = m["net"], m["threshold"], m["percentile"]
+        sc.train_end = sc.calib_end = -1            # no training, no calibration: the threshold is the saved one
+        # but the traffic statistics start empty: flag nothing until they have seen as many packets as the
+        # original run trained and calibrated on (with empty statistics every device looks unusual)
+        sc.warmup = m["calibration_end"]
+        sc.seen, sc._calib = 0, []
+        sc.loaded_from = path
+        return sc
